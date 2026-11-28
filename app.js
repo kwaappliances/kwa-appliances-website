@@ -150,12 +150,14 @@ async function loadStaticCatalogue() {
   if (!response.ok) throw new Error('Static product data unavailable');
   const catalogue = await response.json();
   const productsBySku = new Map((catalogue.products || []).map(product => [product.sku.toUpperCase(), product]));
-  const [crownModels, fulgorModels] = await Promise.all([
+  const [crownModels, fulgorModels, blueStarModels] = await Promise.all([
     loadTailbaseModels('crown-verity-models.json'),
-    loadTailbaseModels('fulgor-milano-models.json')
+    loadTailbaseModels('fulgor-milano-models.json'),
+    loadTailbaseModels('bluestar-models.json')
   ]);
   addTailbaseModels(productsBySku, crownModels, 'Crown Verity', () => 'Outdoor');
   addTailbaseModels(productsBySku, fulgorModels, 'Fulgor Milano', category => category);
+  addTailbaseModels(productsBySku, blueStarModels, 'BlueStar', category => category);
   for (const product of crownVerityListings) {
     const sku = product.sku.toUpperCase();
     productsBySku.set(sku, product);
@@ -175,11 +177,13 @@ async function loadTailbaseModels(filename) {
 }
 
 function addTailbaseModels(productsBySku, models, brand, catalogCategory) {
-  for (const [sku, category, subcategory, id] of models) {
-    const key = sku.toUpperCase();
-    if (productsBySku.has(key)) continue;
-    productsBySku.set(key, {
-      sku,
+  for (const [sku, category, subcategory, id, listingSku = sku] of models) {
+    const existing = productsBySku.get(listingSku.toUpperCase());
+    if (existing?.brand?.toLowerCase() === brand.toLowerCase()) continue;
+    const productSku = existing ? sku + '--' + id : listingSku;
+    productsBySku.set(productSku.toUpperCase(), {
+      sku: productSku,
+      modelNumber: sku,
       brand,
       productName: (subcategory || category) + ' · ' + sku,
       category: catalogCategory(category),
@@ -334,7 +338,7 @@ async function initProduct() {
     '<section class="detail-grid">' +
       productGallery(p) +
       '<article class="product-copy">' +
-        '<p class="eyebrow">' + esc(p.brand) + ' · ' + esc(p.sku) + '</p>' +
+        '<p class="eyebrow">' + esc(p.brand) + ' · ' + esc(p.modelNumber || p.sku) + '</p>' +
         '<h1>' + esc(p.productName) + '</h1>' +
         '<p>' + esc(p.description) + '</p>' +
         '<div class="price">' + esc(p.priceLabel) + '</div><p class="advisor-note">Ask a KWA advisor to confirm fit, specifications, installation requirements, and package options for your project.</p>' +
