@@ -32,13 +32,130 @@ function initHomeNavigation() {
   });
 }
 
+const crownVerityListings = [
+  {
+    "sku": "EE36M2DWRLP",
+    "brand": "Crown Verity",
+    "productName": "36-Inch Estate Elite Cart Grill",
+    "category": "Outdoor",
+    "subcategory": "Gas Grills",
+    "description": "A freestanding propane grill with a 34 × 21-inch cooking surface and an enclosed stainless-steel cart with two drawers and one cabinet door.",
+    "specs": {
+      "Cooking surface": "34 × 21 in.",
+      "Main burners": "5",
+      "Storage": "Two drawers and one cabinet door"
+    },
+    "dimensions": {
+      "width": 64.75,
+      "height": 56.5,
+      "depth": 26.25
+    },
+    "finish": "Stainless Steel",
+    "fuelType": "Liquid Propane",
+    "installationType": "Freestanding",
+    "panelReady": false,
+    "price": null,
+    "salePrice": null,
+    "requestPricing": true,
+    "visible": true,
+    "imageUrls": [
+      "https://imgres.tailbase.com/rzdimg/prods/800/422859_1.jpg",
+      "https://imgres.tailbase.com/rzdimg/prods/800/422859_2.jpg"
+    ],
+    "pdfLinks": [
+      "https://assets.ctfassets.net/xf3hiu092ogp/1DyCyJZXIZVZegYL9aETPg/7515641750e6303184dc1acb66c369f6/ProductGuide_2018_PROD_Full.pdf"
+    ],
+    "updatedAt": "2026-11-27T22:39:02.333Z",
+    "displayPrice": null,
+    "priceLabel": "Request Pricing"
+  },
+  {
+    "sku": "IBI36LP",
+    "brand": "Crown Verity",
+    "productName": "36-Inch Infinite Series Built-In Grill",
+    "category": "Outdoor",
+    "subcategory": "Gas Grills",
+    "description": "A built-in propane grill for outdoor cabinetry, with five burners and a 34 × 21-inch cooking grate. Includes a bun rack and fitted cover.",
+    "specs": {
+      "Cooking surface": "34 × 21 in.",
+      "Main burners": "5",
+      "Cabinet cutout": "39 W × 13 H × 23 D in."
+    },
+    "dimensions": {
+      "width": 41.34,
+      "height": 32.22,
+      "depth": 24.693
+    },
+    "finish": "Stainless Steel",
+    "fuelType": "Liquid Propane",
+    "installationType": "Built-In",
+    "panelReady": false,
+    "price": null,
+    "salePrice": null,
+    "requestPricing": true,
+    "visible": true,
+    "imageUrls": [
+      "https://imgres.tailbase.com/rzdimg/prods/800/666505_1.jpg"
+    ],
+    "pdfLinks": [
+      "https://cms.crownverity.ca/assets/documents/CV_SpecSheet_IBIs_May2025.pdf"
+    ],
+    "updatedAt": "2026-11-27T22:39:02.333Z",
+    "displayPrice": null,
+    "priceLabel": "Request Pricing"
+  },
+  {
+    "sku": "IGM36LP",
+    "brand": "Crown Verity",
+    "productName": "36-Inch Infinite Series Modular Grill",
+    "category": "Outdoor",
+    "subcategory": "Gas Grills",
+    "description": "A propane grill module that pairs with Crown Verity’s Infinite Series outdoor cabinets. The five-burner grill includes a bun rack and propane regulator.",
+    "specs": {
+      "Cooking surface": "34 × 21 in.",
+      "Main burners": "5"
+    },
+    "dimensions": {
+      "width": 38.194,
+      "height": 54.826,
+      "depth": 24.915
+    },
+    "finish": "Stainless Steel",
+    "fuelType": "Liquid Propane",
+    "installationType": "Modular",
+    "panelReady": false,
+    "price": null,
+    "salePrice": null,
+    "requestPricing": true,
+    "visible": true,
+    "imageUrls": [
+      "https://imgres.tailbase.com/rzdimg/prods/800/670811_1.jpg",
+      "https://imgres.tailbase.com/rzdimg/prods/800/670811_5.jpg",
+      "https://imgres.tailbase.com/rzdimg/prods/800/670811_6.jpg"
+    ],
+    "pdfLinks": [
+      "https://cms.crownverity.ca/assets/documents/CV_SpecSheet_IGM_May2025.pdf"
+    ],
+    "updatedAt": "2026-11-27T22:39:02.333Z",
+    "displayPrice": null,
+    "priceLabel": "Request Pricing"
+  }
+];
+
 let staticCatalogueCache = null;
 
 async function loadStaticCatalogue() {
   if (staticCatalogueCache) return staticCatalogueCache;
   const response = await fetch(sitePath('/data/products-static.json'), { cache: 'no-store' });
   if (!response.ok) throw new Error('Static product data unavailable');
-  staticCatalogueCache = await response.json();
+  const catalogue = await response.json();
+  const productsBySku = new Map((catalogue.products || []).map(product => [product.sku.toUpperCase(), product]));
+  for (const product of crownVerityListings) {
+    const sku = product.sku.toUpperCase();
+    if (!productsBySku.has(sku)) productsBySku.set(sku, product);
+  }
+  const products = [...productsBySku.values()];
+  staticCatalogueCache = { ...catalogue, products, facets: staticFacets(products) };
   return staticCatalogueCache;
 }
 
