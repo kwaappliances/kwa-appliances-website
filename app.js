@@ -150,18 +150,23 @@ async function loadStaticCatalogue() {
   if (!response.ok) throw new Error('Static product data unavailable');
   const catalogue = await response.json();
   const productsBySku = new Map((catalogue.products || []).map(product => [product.sku.toUpperCase(), product]));
-  const [crownModels, fulgorModels, blueStarModels, steelModels, elicaModels] = await Promise.all([
-    loadTailbaseModels('crown-verity-models.json'),
-    loadTailbaseModels('fulgor-milano-models.json'),
-    loadTailbaseModels('bluestar-models.json'),
-    loadTailbaseModels('steel-models.json'),
-    loadTailbaseModels('elica-models.json')
-  ]);
-  addTailbaseModels(productsBySku, crownModels, 'Crown Verity', () => 'Outdoor');
-  addTailbaseModels(productsBySku, fulgorModels, 'Fulgor Milano', category => category);
-  addTailbaseModels(productsBySku, blueStarModels, 'BlueStar', category => category);
-  addTailbaseModels(productsBySku, steelModels, 'Steel', category => category);
-  addTailbaseModels(productsBySku, elicaModels, 'Elica', category => category);
+  const tailbaseCatalogues = [
+    ["Crown Verity","crown-verity-models.json","Outdoor"],
+    ["Fulgor Milano","fulgor-milano-models.json"],
+    ["BlueStar","bluestar-models.json"],
+    ["Steel","steel-models.json"],
+    ["Elica","elica-models.json"],
+    ["Bertazzoni","bertazzoni-models.json"],
+    ["Liebherr","liebherr-models.json"],
+    ["AEG","aeg-models.json"],
+    ["Porter & Charles","porter-charles-models.json"],
+    ["Alfa","alfa-forni-models.json"],
+    ["Hestan","hestan-models.json"]
+  ];
+  const modelLists = await Promise.all(tailbaseCatalogues.map(([, file]) => loadTailbaseModels(file)));
+  tailbaseCatalogues.forEach(([brand, , categoryOverride], index) => {
+    addTailbaseModels(productsBySku, modelLists[index], brand, category => categoryOverride || category);
+  });
   for (const product of crownVerityListings) {
     const sku = product.sku.toUpperCase();
     productsBySku.set(sku, product);
