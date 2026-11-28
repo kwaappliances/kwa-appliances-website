@@ -150,17 +150,39 @@ async function loadStaticCatalogue() {
   if (!response.ok) throw new Error('Static product data unavailable');
   const catalogue = await response.json();
   const productsBySku = new Map((catalogue.products || []).map(product => [product.sku.toUpperCase(), product]));
-  const crownResponse = await fetch(sitePath('/data/crown-verity-models.json'), { cache: 'no-store' })
-    .catch(() => null);
-  const crownModels = crownResponse?.ok ? await crownResponse.json().catch(() => []) : [];
-  for (const [sku, category, subcategory, id] of crownModels) {
+  const [crownModels, fulgorModels] = await Promise.all([
+    loadTailbaseModels('crown-verity-models.json'),
+    loadTailbaseModels('fulgor-milano-models.json')
+  ]);
+  addTailbaseModels(productsBySku, crownModels, 'Crown Verity', () => 'Outdoor');
+  addTailbaseModels(productsBySku, fulgorModels, 'Fulgor Milano', category => category);
+  for (const product of crownVerityListings) {
+    const sku = product.sku.toUpperCase();
+    productsBySku.set(sku, product);
+  }
+  const products = [...productsBySku.values()];
+  staticCatalogueCache = { ...catalogue, products, facets: staticFacets(products) };
+  return staticCatalogueCache;
+}
+
+async function loadTailbaseModels(filename) {
+  try {
+    const response = await fetch(sitePath('/data/' + filename), { cache: 'no-store' });
+    return response.ok ? await response.json() : [];
+  } catch {
+    return [];
+  }
+}
+
+function addTailbaseModels(productsBySku, models, brand, catalogCategory) {
+  for (const [sku, category, subcategory, id] of models) {
     const key = sku.toUpperCase();
     if (productsBySku.has(key)) continue;
     productsBySku.set(key, {
       sku,
-      brand: 'Crown Verity',
+      brand,
       productName: (subcategory || category) + ' · ' + sku,
-      category: 'Outdoor',
+      category: catalogCategory(category),
       subcategory: subcategory || category,
       visible: true,
       requestPricing: true,
@@ -169,13 +191,6 @@ async function loadStaticCatalogue() {
       imageUrls: ['https://imgres.tailbase.com/rzdimg/prods/800/' + id + '_1.jpg']
     });
   }
-  for (const product of crownVerityListings) {
-    const sku = product.sku.toUpperCase();
-    productsBySku.set(sku, product);
-  }
-  const products = [...productsBySku.values()];
-  staticCatalogueCache = { ...catalogue, products, facets: staticFacets(products) };
-  return staticCatalogueCache;
 }
 
 function staticFacets(products) {
