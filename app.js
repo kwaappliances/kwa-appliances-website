@@ -150,9 +150,28 @@ async function loadStaticCatalogue() {
   if (!response.ok) throw new Error('Static product data unavailable');
   const catalogue = await response.json();
   const productsBySku = new Map((catalogue.products || []).map(product => [product.sku.toUpperCase(), product]));
+  const crownResponse = await fetch(sitePath('/data/crown-verity-models.json'), { cache: 'no-store' })
+    .catch(() => null);
+  const crownModels = crownResponse?.ok ? await crownResponse.json().catch(() => []) : [];
+  for (const [sku, category, subcategory, id] of crownModels) {
+    const key = sku.toUpperCase();
+    if (productsBySku.has(key)) continue;
+    productsBySku.set(key, {
+      sku,
+      brand: 'Crown Verity',
+      productName: (subcategory || category) + ' · ' + sku,
+      category: 'Outdoor',
+      subcategory: subcategory || category,
+      visible: true,
+      requestPricing: true,
+      displayPrice: null,
+      priceLabel: 'Request Pricing',
+      imageUrls: ['https://imgres.tailbase.com/rzdimg/prods/800/' + id + '_1.jpg']
+    });
+  }
   for (const product of crownVerityListings) {
     const sku = product.sku.toUpperCase();
-    if (!productsBySku.has(sku)) productsBySku.set(sku, product);
+    productsBySku.set(sku, product);
   }
   const products = [...productsBySku.values()];
   staticCatalogueCache = { ...catalogue, products, facets: staticFacets(products) };
@@ -255,7 +274,7 @@ function renderProducts(products) {
   }
   grid.innerHTML = products.map((p) =>
     '<a class="product-card" href="product.html?sku=' + encodeURIComponent(p.sku) + '">' +
-      '<img src="' + esc((p.imageUrls || [])[0] || "") + '" alt="' + esc(p.productName) + '">' +
+      '<img loading="lazy" src="' + esc((p.imageUrls || [])[0] || "") + '" alt="' + esc(p.productName) + '">' +
       '<div class="product-card-body">' +
         '<div class="meta">' + esc(p.brand) + ' · ' + esc(p.category) + '</div>' +
         '<h3>' + esc(p.productName) + '</h3>' +
