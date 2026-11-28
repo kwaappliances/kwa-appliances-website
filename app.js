@@ -171,7 +171,10 @@ async function loadStaticCatalogue() {
     ["Frigidaire Gallery","frigidaire-gallery-models.json"],
     ["Electrolux","electrolux-laundry-models.json"],
     ["Panasonic","panasonic-models.json"],
-    ["Sharp","sharp-models.json"]
+    ["Sharp","sharp-models.json"],
+    ["GE","ge-models.json"],
+    ["Café","cafe-models.json"],
+    ["Perlick","perlick-models.json"]
   ];
   const modelLists = await Promise.all(tailbaseCatalogues.map(([, file]) => loadTailbaseModels(file)));
   tailbaseCatalogues.forEach(([brand, , categoryOverride], index) => {
