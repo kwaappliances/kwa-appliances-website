@@ -175,7 +175,25 @@ async function loadStaticCatalogue() {
     ["GE","ge-models.json"],
     ["Café","cafe-models.json"],
     ["Perlick","perlick-models.json"],
-    ["Epic","epic-models.json"]
+    ["Epic","epic-models.json"],
+    ["ASKO","asko-models.json"],
+    ["Aspire Hestan","aspire-hestan-models.json"],
+    ["Blomberg","blomberg-models.json"],
+    ["Cove","cove-models.json"],
+    ["Coyote","coyote-models.json"],
+    ["Faber","faber-models.json"],
+    ["Falmec","falmec-models.json"],
+    ["Gorenje Life Simplified","gorenje-life-simplified-models.json"],
+    ["Kobe","kobe-models.json"],
+    ["Marathon","marathon-models.json"],
+    ["Maytag","maytag-models.json"],
+    ["PITT Cooking","pitt-cooking-models.json"],
+    ["Sub-Zero","sub-zero-models.json"],
+    ["Thermador","thermador-models.json"],
+    ["Twin Eagles","twin-eagles-models.json"],
+    ["Vent-A-Hood","vent-a-hood-models.json"],
+    ["Wolf","wolf-models.json"],
+    ["Zephyr","zephyr-models.json"]
   ];
   const modelLists = await Promise.all(tailbaseCatalogues.map(([, file]) => loadTailbaseModels(file)));
   tailbaseCatalogues.forEach(([brand, , categoryOverride], index) => {
