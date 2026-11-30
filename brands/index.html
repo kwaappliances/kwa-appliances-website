@@ -31,7 +31,7 @@
       .imported-brands .brand-logo-card { display: flex; flex-direction: column; gap: 10px; justify-content: center; color: #171717; text-align: center; }
       .imported-brands img { width: 140px; height: 48px; object-fit: contain; }
     </style>
-    <script defer src="../app.js?v=ge-cafe-perlick"></script>
+    <script defer src="../app.js?v=epic-catalogue"></script>
   </head>
   <body class="brands-page">
     <header class="site-header luxury-nav">
@@ -74,6 +74,7 @@
           <a class="brand-logo-card" href="./capital/"><img src="https://content.tailbase.com/www/cies/1101.gif?format=jpg" alt=""><span>Capital</span></a>
           <a class="brand-logo-card" href="./crown-verity/"><img src="https://content.tailbase.com/www/cies/1716.gif?format=jpg" alt=""><span>Crown Verity</span></a>
           <a class="brand-logo-card" href="./electrolux-laundry/"><img src="https://content.tailbase.com/www/cies/1024.gif?format=jpg" alt=""><span>Electrolux Laundry</span></a>
+          <a class="brand-logo-card" href="./epic/"><img src="https://content.tailbase.com/www/cies/5646.gif?format=jpg" alt=""><span>Epic</span></a>
           <a class="brand-logo-card" href="./elica/"><img src="../images/brands/elica-logo.png" alt=""><span>Elica</span></a>
           <a class="brand-logo-card" href="./frigidaire/"><img src="https://content.tailbase.com/www/cies/439.gif?format=jpg" alt=""><span>Frigidaire</span></a>
           <a class="brand-logo-card" href="./frigidaire-gallery/"><img src="https://content.tailbase.com/www/cies/2029.gif?format=jpg" alt=""><span>Frigidaire Gallery</span></a>
@@ -129,7 +130,7 @@
         const grid = document.getElementById("brandDirectory");
         const count = document.getElementById("brandDirectoryCount");
         const esc = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-        const brandPages = {"Crown Verity":["crown-verity","Crown Verity"],"Fulgor Milano":["fulgor-milano","Fulgor Milano"],"BlueStar":["bluestar","BlueStar"],"Steel":["steel-cucine","Steel Cucine"],"Elica":["elica","Elica"],"Bertazzoni":["bertazzoni","Bertazzoni"],"Liebherr":["liebherr","Liebherr"],"AEG":["aeg","AEG"],"Porter & Charles":["porter-charles","Porter & Charles"],"Alfa":["alfa-forni","Alfa Forni"],"Hestan":["hestan","Hestan"],"Capital":["capital","Capital"],"iLVE":["ilve","iLVE"],"KitchenAid":["kitchenaid","KitchenAid"],"Whirlpool":["whirlpool","Whirlpool"],"Frigidaire":["frigidaire","Frigidaire"],"Frigidaire Professional":["frigidaire-professional","Frigidaire Professional"],"Frigidaire Gallery":["frigidaire-gallery","Frigidaire Gallery"],"Electrolux":["electrolux-laundry","Electrolux Laundry"],"Panasonic":["panasonic","Panasonic"],"Sharp":["sharp","Sharp"],"GE":["ge","GE"],"Café":["cafe","Café"],"Perlick":["perlick","Perlick"]};
+        const brandPages = {"Crown Verity":["crown-verity","Crown Verity"],"Fulgor Milano":["fulgor-milano","Fulgor Milano"],"BlueStar":["bluestar","BlueStar"],"Steel":["steel-cucine","Steel Cucine"],"Elica":["elica","Elica"],"Bertazzoni":["bertazzoni","Bertazzoni"],"Liebherr":["liebherr","Liebherr"],"AEG":["aeg","AEG"],"Porter & Charles":["porter-charles","Porter & Charles"],"Alfa":["alfa-forni","Alfa Forni"],"Hestan":["hestan","Hestan"],"Capital":["capital","Capital"],"iLVE":["ilve","iLVE"],"KitchenAid":["kitchenaid","KitchenAid"],"Whirlpool":["whirlpool","Whirlpool"],"Frigidaire":["frigidaire","Frigidaire"],"Frigidaire Professional":["frigidaire-professional","Frigidaire Professional"],"Frigidaire Gallery":["frigidaire-gallery","Frigidaire Gallery"],"Electrolux":["electrolux-laundry","Electrolux Laundry"],"Panasonic":["panasonic","Panasonic"],"Sharp":["sharp","Sharp"],"GE":["ge","GE"],"Café":["cafe","Café"],"Perlick":["perlick","Perlick"],"Epic":["epic","Epic"]};
         try {
           const payload = await loadStaticCatalogue();
           const products = (payload.products || []).filter((product) => product.visible !== false);

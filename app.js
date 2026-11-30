@@ -174,7 +174,8 @@ async function loadStaticCatalogue() {
     ["Sharp","sharp-models.json"],
     ["GE","ge-models.json"],
     ["Café","cafe-models.json"],
-    ["Perlick","perlick-models.json"]
+    ["Perlick","perlick-models.json"],
+    ["Epic","epic-models.json"]
   ];
   const modelLists = await Promise.all(tailbaseCatalogues.map(([, file]) => loadTailbaseModels(file)));
   tailbaseCatalogues.forEach(([brand, , categoryOverride], index) => {
