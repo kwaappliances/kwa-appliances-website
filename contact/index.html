@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact | KWA Appliances</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+      .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; max-width: 1280px; margin: auto; padding: 150px 5vw 72px; }
+      .contact-layout h1 { font-size: clamp(2.7rem, 5vw, 4.5rem); }
+      .contact-layout section > p { margin: 1.25rem 0; }
+      .contact-layout address { display: grid; justify-items: start; gap: 0.65rem; font-style: normal; }
+      .contact-layout address a { text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+      .contact-card { min-width: 0; padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--white); border: 1px solid var(--line); }
+      .contact-card h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 1.2rem; }
+      .contact-card form, .contact-card label { display: grid; gap: 0.45rem; }
+      .contact-card form { gap: 1rem; justify-items: stretch; }
+      .contact-card input, .contact-card textarea { width: 100%; min-width: 0; padding: 0.7rem 0.8rem; background: var(--white); color: var(--black); border: 1px solid var(--muted); border-radius: 0; font: inherit; }
+      .contact-card textarea { resize: vertical; }
+      .contact-card button { justify-self: start; }
+      @media (max-width: 820px) { .contact-layout { grid-template-columns: 1fr; padding-top: 120px; } }
+    </style>
+  </head>
+  <body class="home-page">
+    <header class="site-header luxury-nav">
+      <a class="brand-mark brand-logo" href="/index.html" aria-label="KWA Appliances home"><img src="/images/kwa-logo-header.png" alt="KWA Appliances"></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        <a href="/brands">Brands</a>
+        <a href="/builders">Builders</a>
+        <a href="/designers">Designers</a>
+        <a href="/projects">Projects</a>
+        <a href="/catalogue.html">Catalogue</a>
+        <a href="/appliance-visualizer.html">Appliance Visualizer</a>
+        <a href="/learning-centre">Learning Centre</a>
+        <a href="/contact/" aria-current="page">Contact</a>
+      </nav>
+      <a class="nav-cta" href="/contact">Book a Consultation</a>
+    </header>
+    <main class="contact-layout">
+      <section aria-labelledby="contact-title">
+        <h1 id="contact-title">Contact KWA Appliances</h1>
+        <p>Get in touch for help choosing appliances, requesting a quote, or planning your project.</p>
+        <address>
+          <a href="mailto:info@kwaappliances.com">info@kwaappliances.com</a>
+          <a href="mailto:paul@kwaappliances.com">paul@kwaappliances.com</a>
+          <a href="tel:+14166510075">416-651-0075</a>
+        </address>
+      </section>
+      <section class="contact-card" aria-labelledby="inquiry-title">
+        <h2 id="inquiry-title">Send an inquiry</h2>
+        <form name="appliance-inquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="website">
+          <p hidden><label>Leave this field blank <input name="website" tabindex="-1" autocomplete="off"></label></p>
+          <label>Full name <input name="name" autocomplete="name" maxlength="120" required></label>
+          <label>Email address <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+          <label>Phone number (optional) <input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+          <label>What can we help you with?
+            <textarea name="message" rows="5" maxlength="3000" required></textarea>
+          </label>
+          <button class="button primary" type="submit">Send inquiry</button>
+        </form>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
