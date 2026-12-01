@@ -667,6 +667,12 @@ function cookingType(product) {
   return "";
 }
 
+function directoryEntries(products, directory, classify) {
+  return products.filter(product => product.visible !== false && (directory !== "refrigeration" || categoryGroups.get("Refrigeration").test(product.category)))
+      .map(product => ({ product, type: classify(product) }))
+      .filter(entry => entry.type);
+}
+
 async function initApplianceDirectory(directory, department, types, classify) {
   const params = new URLSearchParams(location.search);
   const brand = params.get("brand") || "";
@@ -683,10 +689,10 @@ async function initApplianceDirectory(directory, department, types, classify) {
   };
 
   try {
-    const { products } = await loadStaticCatalogue();
-    const refrigeration = products.filter(product => product.visible !== false && (directory !== "refrigeration" || categoryGroups.get("Refrigeration").test(product.category)))
-      .map(product => ({ product, type: classify(product) }))
-      .filter(entry => entry.type);
+    const response = await fetch(sitePath("/data/directory/" + directory + ".json")).catch(() => null);
+    const refrigeration = response?.ok
+      ? await response.json()
+      : directoryEntries((await loadStaticCatalogue()).products, directory, classify);
     const brands = new Map();
     const categories = new Map();
     for (const { product, type } of refrigeration) {
