@@ -1,5 +1,12 @@
 const fields = ["q", "category", "brand", "width", "finish", "fuelType", "installationType", "panelReady", "minPrice", "maxPrice"];
 
+const navigationLinks = new Map([["Designers","Clearance Center","https://www.kwaappliances.com/en/catalog/lq-y"],["Projects","Cleaning","/catalogue?category=Cleaning"],["Appliance Visualizer","Cooking","/catalogue?category=Cooking"],["Learning Centre","Refrigeration","/catalogue?category=Refrigeration"]]);
+const categoryGroups = new Map([
+  ["Refrigeration", /refrigerat|freezer|wine (?:cool|cellar|stor)|beverage cent|ice make/i],
+  ["Cooking", /^(?:ranges?|rangetops?|cooktops?|wall ovens?|ovens?|microwaves?|warming drawers?|cooking)(?:\b|$)/i],
+  ["Cleaning", /^(?:dishwashers?|dish drawers?|washers?|dryers?|laundry|washer.dryer|cleaning)(?:\b|$)/i]
+]);
+
 document.addEventListener("DOMContentLoaded", () => {
   initHomeNavigation();
   initPromotionsCarousel();
@@ -14,6 +21,14 @@ function initHomeNavigation() {
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector("#primary-nav");
   if (!header) return;
+  for (const link of nav?.querySelectorAll("a") || []) {
+    const replacement = navigationLinks.get(link.textContent.trim());
+    if (!replacement) continue;
+    const [label, href] = replacement;
+    link.textContent = label;
+    link.href = href.startsWith("/") ? sitePath(href) : href;
+    link.removeAttribute("aria-current");
+  }
   const setScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
   setScrolled();
   window.addEventListener("scroll", setScrolled, { passive: true });
@@ -252,12 +267,14 @@ function staticFacets(products) {
 }
 
 function staticFilteredProducts(products, params) {
+  const category = params.get('category');
+  const group = categoryGroups.get(category);
   return products.filter((p) => {
     const searchable = (p.sku + ' ' + p.brand + ' ' + p.productName + ' ' + p.category + ' ' + p.subcategory).toLowerCase();
     const price = Number(p.salePrice || p.price || 0);
     return p.visible !== false &&
       (!params.get('brand') || p.brand === params.get('brand')) &&
-      (!params.get('category') || p.category === params.get('category')) &&
+      (!category || (group ? group.test(p.category) : p.category === category)) &&
       (!params.get('finish') || p.finish === params.get('finish')) &&
       (!params.get('fuelType') || p.fuelType === params.get('fuelType')) &&
       (!params.get('installationType') || p.installationType === params.get('installationType')) &&
@@ -289,6 +306,7 @@ async function initCatalogue() {
 
 async function loadProducts(params) {
   try {
+    if (categoryGroups.has(params.get("category"))) throw new Error("Use grouped catalogue categories");
     const response = await fetch("/api/products?" + params.toString());
     if (!response.ok) throw new Error("API unavailable");
     const payload = await response.json();
@@ -298,12 +316,13 @@ async function loadProducts(params) {
     const payload = await loadStaticCatalogue();
     const products = staticFilteredProducts(payload.products || [], params);
     populateFilters(payload.facets || staticFacets(payload.products || []));
+    document.getElementById("category").value = params.get("category") || "";
     renderProducts(products);
   }
 }
 
 function populateFilters(facets) {
-  select("category", facets.categories, "All categories");
+  select("category", [...new Set([...categoryGroups.keys(), ...(facets.categories || [])])], "All categories");
   select("brand", facets.brands, "All brands");
   select("width", facets.widths, "Any width", (value) => value + " in.");
   select("finish", facets.finishes, "Any finish");
