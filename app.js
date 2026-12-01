@@ -791,10 +791,10 @@ function cleaningType(product) {
   const category = product.category || "";
   const type = product.subcategory || "";
   if (/\b(?:accessor(?:y|ies)|parts?|kits?|panels?|pedestals?|hoses?|handles?|filters?|trim|racks?|cleaners?)\b/i.test(category + " " + type)) return "";
-  if (/^dishwashers?$/i.test(category) || /^(?:dishwashers?|front controls?|top controls?|dish drawers?|portable dishwashers?)$/i.test(type) && /^(?:cleaning|dish.?care)$/i.test(category)) return "dishwashers";
+  if (/^(?:dishwashers?|cleaning|dish.?care)$/i.test(category) && /^(?:dishwashers?|front controls?|top controls?|dish drawers?|portable(?: dishwashers?)?|fully integrated|built-in|drawer|countertop)?$/i.test(type)) return "dishwashers";
   if (/^(?:laundry centres?|laundry centers?|washer.dryer combos?|wash towers?|stacked laundry)$/i.test(category) ||
-      /^laundry$/i.test(category) && /^(?:laundry cent(?:er|re)s?|combination|all.in.one|washer.dryer combos?|stacked|stacked laundry|stacked washer.dryer|wash towers?)$/i.test(type)) return "laundry-centres";
-  if (/^washers?$/i.test(category) || /^laundry$/i.test(category) && /^(?:front load(?:ing)?|top load(?:ing)?|washers?)$/i.test(type)) return "washers";
+      /^laundry$/i.test(category) && /^(?:laundry cent(?:er|re)s?|combination|all.in.one|washer.dryer combos?|stacked|stacked laundry|stacked washer.dryer|(?:laundry|wash) towers?)$/i.test(type)) return "laundry-centres";
+  if (/^washers?$/i.test(category) || /^laundry$/i.test(category) && /^(?:front load(?:ing)?|top load(?:ing)?|portable|washers?)$/i.test(type)) return "washers";
   if (/^dryers?$/i.test(category) || /^laundry$/i.test(category) && /^(?:gas|electric|ventless|heat pump|dryers?)$/i.test(type)) return "dryers";
   return "";
 }
