@@ -1,6 +1,6 @@
 const fields = ["q", "category", "brand", "width", "finish", "fuelType", "installationType", "panelReady", "minPrice", "maxPrice"];
 
-const navigationLinks = new Map([["Designers","Clearance Center","https://www.kwaappliances.com/en/catalog/lq-y"],["Projects","Cleaning","/catalogue?category=Cleaning"],["Appliance Visualizer","Cooking","/cooking/"],["Learning Centre","Refrigeration","/refrigeration/"]]);
+const navigationLinks = new Map([["Designers","Clearance Center","/clearance/"],["Projects","Cleaning","/cleaning/"],["Appliance Visualizer","Cooking","/cooking/"],["Learning Centre","Refrigeration","/refrigeration/"]]);
 const categoryGroups = new Map([
   ["Refrigeration", /refrigerat|freezer|wine (?:cool|cellar|stor)|beverage cent|ice make/i],
   ["Cooking", /^(?:ranges?|rangetops?|cooktops?|wall ovens?|ovens?|microwaves?|warming drawers?|cooking)(?:\b|$)/i],
@@ -14,6 +14,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page === "catalogue") initCatalogue();
   if (page === "refrigeration") initApplianceDirectory("refrigeration", "Refrigeration", refrigerationTypes, refrigerationType);
   if (page === "cooking") initApplianceDirectory("cooking", "Cooking", cookingTypes, cookingType);
+  for (const link of document.querySelectorAll("header nav a")) {
+    if (link.textContent.trim() === "Cleaning") link.href = sitePath("/cleaning/");
+    if (link.textContent.trim() === "Clearance Center") link.href = sitePath("/clearance/");
+  }
+  const model = new URLSearchParams(location.search).get("model");
+  const inquiry = document.querySelector('form[name="appliance-inquiry"] textarea[name="message"]');
+  if (model && inquiry && !inquiry.value) inquiry.value = "I’d like a quote for " + model.trim().slice(0, 120) + ".\n\n";
+  if (page === "cleaning") initApplianceDirectory("cleaning", "Cleaning", cleaningTypes, cleaningType);
+  if (page === "clearance") initClearance();
   if (page === "product") initProduct();
   if (page === "admin") initAdmin();
 });
@@ -406,7 +415,7 @@ async function initProduct() {
         '<p class="eyebrow">' + esc(p.brand) + ' · ' + esc(p.modelNumber || p.sku) + '</p>' +
         '<h1>' + esc(p.productName) + '</h1>' +
         '<p>' + esc(p.description) + '</p>' +
-        '<div class="price">' + esc(p.priceLabel) + '</div><p class="advisor-note">Ask a KWA advisor to confirm fit, specifications, installation requirements, and package options for your project.</p>' +
+        '<p><a class="button dark" href="' + quoteLink(p.modelNumber || p.sku) + '">Request a Quote</a></p><p class="advisor-note">Ask a KWA advisor to confirm fit, specifications, installation requirements, and package options for your project.</p>' +
         '<div class="badge-row"><span class="badge">' + esc(p.category) + '</span>' +
           (p.subcategory ? '<span class="badge">' + esc(p.subcategory) + '</span>' : '') +
           (p.finish ? '<span class="badge">' + esc(p.finish) + '</span>' : '') +
@@ -768,5 +777,47 @@ async function initApplianceDirectory(directory, department, types, classify) {
     }
   } catch {
     count.textContent = department + " listings are temporarily unavailable. Please reload to try again.";
+  }
+}
+
+const cleaningTypes = new Map(Object.entries({
+  "dishwashers": { label: "Dishwashers" },
+  "dryers": { label: "Dryers" },
+  "laundry-centres": { label: "Laundry Centres" },
+  "washers": { label: "Washers" }
+}));
+
+function cleaningType(product) {
+  const category = product.category || "";
+  const type = product.subcategory || "";
+  if (/\b(?:accessor(?:y|ies)|parts?|kits?|panels?|pedestals?|hoses?|handles?|filters?|trim|racks?|cleaners?)\b/i.test(category + " " + type)) return "";
+  if (/^dishwashers?$/i.test(category) || /^(?:dishwashers?|front controls?|top controls?|dish drawers?|portable dishwashers?)$/i.test(type) && /^(?:cleaning|dish.?care)$/i.test(category)) return "dishwashers";
+  if (/^(?:laundry centres?|laundry centers?|washer.dryer combos?|wash towers?|stacked laundry)$/i.test(category) ||
+      /^laundry$/i.test(category) && /^(?:laundry cent(?:er|re)s?|combination|all.in.one|washer.dryer combos?|stacked|stacked laundry|stacked washer.dryer|wash towers?)$/i.test(type)) return "laundry-centres";
+  if (/^washers?$/i.test(category) || /^laundry$/i.test(category) && /^(?:front load(?:ing)?|top load(?:ing)?|washers?)$/i.test(type)) return "washers";
+  if (/^dryers?$/i.test(category) || /^laundry$/i.test(category) && /^(?:gas|electric|ventless|heat pump|dryers?)$/i.test(type)) return "dryers";
+  return "";
+}
+
+function quoteLink(model) {
+  return sitePath("/contact/") + "?model=" + encodeURIComponent(model) + "#inquiry-title";
+}
+
+async function initClearance() {
+  const grid = document.getElementById("clearance-grid");
+  try {
+    const response = await fetch(sitePath("/data/clearance.json"), { cache: "no-cache" });
+    if (!response.ok) throw new Error("Offers unavailable");
+    const offers = (await response.json()).filter(offer => offer.active !== false);
+    const price = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" });
+    grid.innerHTML = offers.map(offer =>
+      '<article class="refrigeration-card"><div class="refrigeration-thumbnail"><img loading="lazy" src="' + esc(offer.image) + '" alt="' + esc(offer.brand + ' ' + offer.model) +
+      '"></div><strong>' + esc(offer.brand) + '</strong><h2>' + esc(offer.title) + '</h2><small>' + esc(offer.model) +
+      '</small><strong style="font-size:1.2rem">' + price.format(offer.price) + '</strong>' +
+      (offer.savings ? '<strong style="font-size:1.15rem;color:#9c251c">' + esc(offer.savings) + '</strong>' : '') +
+      '<a class="button dark" href="' + quoteLink(offer.model) + '">Ask About This Offer</a></article>'
+    ).join("") || "<p>No clearance offers are listed right now.</p>";
+  } catch {
+    grid.textContent = "Clearance offers are temporarily unavailable. Call 416-651-0075 for current offers.";
   }
 }

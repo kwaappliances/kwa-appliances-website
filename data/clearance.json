@@ -1,0 +1,65 @@
+[
+  {
+    "brand": "Liebherr",
+    "model": "HC2091",
+    "title": "Built-in bottom freezer refrigerator",
+    "image": "https://imgres.tailbase.com/rzdimg/prods/400/772501_1.jpg",
+    "price": 13599,
+    "savings": "Save over 35%"
+  },
+  {
+    "brand": "Liebherr",
+    "model": "MCB3050",
+    "title": "Monolith bottom freezer refrigerator",
+    "image": "https://imgres.tailbase.com/rzdimg/prods/400/711298_1.jpg",
+    "price": 16999,
+    "savings": "Save over 30%"
+  },
+  {
+    "brand": "Capital",
+    "model": "CSB362B2N",
+    "title": "Dual fuel range",
+    "image": "https://imgres.tailbase.com/rzdimg/prods/400/321477_1.jpg",
+    "price": 6899
+  },
+  {
+    "brand": "Porter & Charles",
+    "model": "CI90V",
+    "title": "Induction cooktop",
+    "image": "https://imgres.tailbase.com/rzdimg/prods/400/219274_1.jpg",
+    "price": 3349,
+    "savings": "Save 50%"
+  },
+  {
+    "brand": "Twin Eagles",
+    "model": "TESB132FCL",
+    "title": "Double side burner",
+    "image": "https://imgres.tailbase.com/rzdimg/prods/400/670150_1.jpg",
+    "price": 1999,
+    "savings": "Save $600"
+  },
+  {
+    "brand": "Liebherr",
+    "model": "WS17800",
+    "title": "Wine cabinet",
+    "image": "https://imgres.tailbase.com/rzdimg/prods/400/138754_1.jpg",
+    "price": 10199,
+    "savings": "Save 40%"
+  },
+  {
+    "brand": "Arietta",
+    "model": "ARBS51PR",
+    "title": "Beverage centre",
+    "image": "https://imgres.tailbase.com/rzdimg/prods/400/837216_1.jpg",
+    "price": 1999,
+    "savings": "Save 40%"
+  },
+  {
+    "brand": "Falmec",
+    "model": "FP18P36W9SS",
+    "title": "Range hood",
+    "image": "https://imgres.tailbase.com/rzdimg/prods/400/290162_1.jpg",
+    "price": 1699,
+    "savings": "Save $1,100"
+  }
+]
