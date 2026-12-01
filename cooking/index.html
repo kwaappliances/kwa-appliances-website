@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cooking | KWA Appliances</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../refrigeration/refrigeration.css?v=visible-filters">
+  <script src="../app.js?v=cooking-directory" defer></script>
+</head>
+<body class="refrigeration-page" data-page="cooking">
+    <header class="site-header luxury-nav">
+      <a class="brand-mark brand-logo" href="../index.html" aria-label="KWA Appliances home"><img src="../images/kwa-logo-header.png" alt="KWA Appliances"></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        <a href="../brands">Brands</a>
+        <a href="../builders">Builders</a>
+        <a href="https://www.kwaappliances.com/en/catalog/lq-y">Clearance Center</a>
+        <a href="/catalogue?category=Cleaning">Cleaning</a>
+        <a href="../catalogue.html">Catalogue</a>
+        <a href="../cooking/" aria-current="page">Cooking</a>
+        <a href="../refrigeration/">Refrigeration</a>
+        <a href="../contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="../contact">Book a Consultation</a>
+    </header>
+  <main class="refrigeration-shell">
+    <h1 id="refrigeration-title">Cooking</h1>
+    <div class="refrigeration-layout">
+      <aside class="refrigeration-sidebar">
+        <nav aria-label="Cooking brands">
+          <h2>Shop by brand</h2>
+          <ul id="refrigeration-brands"></ul>
+        </nav>
+        <nav aria-label="Cooking categories">
+          <h2>Categories</h2>
+          <ul id="refrigeration-categories"></ul>
+        </nav>
+      </aside>
+      <section aria-labelledby="refrigeration-title">
+        <p id="refrigeration-count" role="status">Loading cooking products…</p>
+        <div id="refrigeration-grid" class="refrigeration-grid"></div>
+        <nav id="refrigeration-pages" class="refrigeration-pages" aria-label="Cooking pages"></nav>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
