@@ -1,6 +1,6 @@
 const fields = ["q", "category", "brand", "width", "finish", "fuelType", "installationType", "panelReady", "minPrice", "maxPrice"];
 
-const navigationLinks = new Map([["Designers","Clearance Center","https://www.kwaappliances.com/en/catalog/lq-y"],["Projects","Cleaning","/catalogue?category=Cleaning"],["Appliance Visualizer","Cooking","/catalogue?category=Cooking"],["Learning Centre","Refrigeration","/catalogue?category=Refrigeration"]]);
+const navigationLinks = new Map([["Designers","Clearance Center","https://www.kwaappliances.com/en/catalog/lq-y"],["Projects","Cleaning","/catalogue?category=Cleaning"],["Appliance Visualizer","Cooking","/catalogue?category=Cooking"],["Learning Centre","Refrigeration","/refrigeration/"]]);
 const categoryGroups = new Map([
   ["Refrigeration", /refrigerat|freezer|wine (?:cool|cellar|stor)|beverage cent|ice make/i],
   ["Cooking", /^(?:ranges?|rangetops?|cooktops?|wall ovens?|ovens?|microwaves?|warming drawers?|cooking)(?:\b|$)/i],
@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPromotionsCarousel();
   const page = document.body.dataset.page;
   if (page === "catalogue") initCatalogue();
+  if (page === "refrigeration") initRefrigeration();
   if (page === "product") initProduct();
   if (page === "admin") initAdmin();
 });
@@ -585,4 +586,80 @@ async function initPromotionsCarousel() {
   dotButtons.forEach((dot, index) => dot.addEventListener("click", () => scrollToCard(index)));
   track.addEventListener("scroll", () => requestAnimationFrame(setActiveDot), { passive: true });
   setActiveDot();
+}
+
+async function initRefrigeration() {
+  const params = new URLSearchParams(location.search);
+  const brand = params.get("brand") || "";
+  const count = document.getElementById("refrigeration-count");
+  const compare = new Intl.Collator("en-CA", { sensitivity: "base", numeric: true }).compare;
+  const pageSize = 48;
+  const pageLink = (name, number = 1) => {
+    const query = new URLSearchParams();
+    if (name) query.set("brand", name);
+    if (number > 1) query.set("page", String(number));
+    return sitePath("/refrigeration/") + (query.size ? "?" + query : "");
+  };
+
+  try {
+    const { products } = await loadStaticCatalogue();
+    const refrigeration = staticFilteredProducts(products, new URLSearchParams({ category: "Refrigeration" }));
+    const brands = new Map();
+    for (const product of refrigeration) {
+      brands.set(product.brand, (brands.get(product.brand) || 0) + 1);
+    }
+    const entries = [["", refrigeration.length], ...[...brands].sort(([a], [b]) => compare(a, b))];
+    document.getElementById("refrigeration-brands").innerHTML = entries.map(([name, total]) =>
+      '<li><a href="' + esc(pageLink(name)) + '"' + (name === brand ? ' aria-current="page"' : '') +
+      '><span>' + esc(name || "All brands") + '</span><span>' + total.toLocaleString("en-CA") + '</span></a></li>'
+    ).join("");
+
+    if (brand) {
+      document.getElementById("refrigeration-title").textContent = brand + " Refrigeration";
+      document.title = brand + " Refrigeration | KWA Appliances";
+    }
+    const listings = (brand ? refrigeration.filter(product => product.brand === brand) : refrigeration)
+      .sort((a, b) => compare(a.brand, b.brand) || compare(a.productName, b.productName) || compare(a.sku, b.sku));
+    const total = listings.length;
+    if (!total) {
+      count.textContent = "No refrigeration products found for this brand.";
+      return;
+    }
+    const pages = Math.ceil(total / pageSize);
+    const page = Math.max(1, Math.min(pages, Number.parseInt(params.get("page"), 10) || 1));
+    const start = (page - 1) * pageSize;
+    const end = Math.min(start + pageSize, total);
+    count.textContent = "Showing " + (start + 1).toLocaleString("en-CA") + "–" + end.toLocaleString("en-CA") +
+      " of " + total.toLocaleString("en-CA") + " products";
+
+    const grid = document.getElementById("refrigeration-grid");
+    grid.addEventListener("error", (event) => {
+      if (event.target instanceof HTMLImageElement) {
+        const fallback = event.target.nextElementSibling;
+        event.target.remove();
+        if (fallback) fallback.hidden = false;
+      }
+    }, true);
+    grid.innerHTML = listings.slice(start, end).map(product => {
+      const model = product.modelNumber || product.sku;
+      const image = (product.imageUrls || [])[0];
+      const title = product.productName === product.subcategory + " · " + model
+        ? product.subcategory : product.productName;
+      const href = sitePath("/product.html") + "?sku=" + encodeURIComponent(product.sku);
+      return '<a class="refrigeration-card" href="' + esc(href) + '">' +
+        '<div class="refrigeration-thumbnail">' +
+        (image ? '<img loading="lazy" decoding="async" src="' + esc(sitePath(image)) + '" alt="">' : '') +
+        '<span' + (image ? ' hidden' : '') + '>Image unavailable</span></div>' +
+        '<strong>' + esc(product.brand) + '</strong><h2>' + esc(title) + '</h2><small>' + esc(model) + '</small></a>';
+    }).join("");
+
+    if (pages > 1) {
+      document.getElementById("refrigeration-pages").innerHTML =
+        (page > 1 ? '<a href="' + esc(pageLink(brand, page - 1)) + '">Previous</a>' : '') +
+        '<span>Page ' + page + ' of ' + pages + '</span>' +
+        (page < pages ? '<a href="' + esc(pageLink(brand, page + 1)) + '">Next</a>' : '');
+    }
+  } catch {
+    count.textContent = "Refrigeration listings are temporarily unavailable. Please reload to try again.";
+  }
 }
