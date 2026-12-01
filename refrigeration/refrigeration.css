@@ -28,3 +28,7 @@
   .refrigeration-sidebar ul { max-height: 194px; overflow: auto; }
   .refrigeration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
+
+.refrigeration-sidebar nav + nav { border-top: 1px solid #e4e4e4; margin-top: 18px; padding-top: 16px; }
+.refrigeration-sidebar #refrigeration-brands { max-height: 22rem; overflow: auto; }
+.refrigeration-sidebar a span:last-child { padding: 0 6px; border-radius: 12px; background: #f2f2f2; }
