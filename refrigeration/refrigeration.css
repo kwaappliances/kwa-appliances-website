@@ -4,7 +4,21 @@
 .refrigeration-shell h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); margin: 0 0 26px; overflow-wrap: anywhere; }
 .refrigeration-layout { display: grid; grid-template-columns: minmax(170px, 235px) minmax(0, 1fr); gap: 28px; align-items: start; }
 .refrigeration-sidebar { border: 1px solid #e4e4e4; border-radius: 8px; padding: 16px; }
-.refrigeration-sidebar nav, .refrigeration-pages { display: block; }
+.refrigeration-page .refrigeration-sidebar nav,
+.refrigeration-page .refrigeration-pages {
+  position: static;
+  display: block;
+  width: auto;
+  padding: 0;
+  transform: none;
+  background: transparent;
+  color: #171717;
+  font-size: 1rem;
+}
+.refrigeration-page .refrigeration-sidebar a,
+.refrigeration-page .refrigeration-pages a { border-bottom: 0; }
+.refrigeration-page .refrigeration-sidebar a::after,
+.refrigeration-page .refrigeration-pages a::after { content: none; }
 .refrigeration-sidebar h2 { font: 700 1rem/1.4 system-ui, sans-serif; margin: 0 0 10px; }
 .refrigeration-sidebar ul { list-style: none; margin: 0; padding: 0; }
 .refrigeration-sidebar a { display: flex; justify-content: space-between; gap: 8px; padding: 8px; border-radius: 4px; font-size: .9rem; }
@@ -25,10 +39,9 @@
 @media (max-width: 670px) {
   .refrigeration-shell { padding-top: 108px; }
   .refrigeration-layout { grid-template-columns: 1fr; gap: 18px; }
-  .refrigeration-sidebar ul { max-height: 194px; overflow: auto; }
   .refrigeration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 
-.refrigeration-sidebar nav + nav { border-top: 1px solid #e4e4e4; margin-top: 18px; padding-top: 16px; }
+.refrigeration-page .refrigeration-sidebar nav + nav { border-top: 1px solid #e4e4e4; margin-top: 18px; padding-top: 16px; }
 .refrigeration-sidebar #refrigeration-brands { max-height: 22rem; overflow: auto; }
 .refrigeration-sidebar a span:last-child { padding: 0 6px; border-radius: 12px; background: #f2f2f2; }
