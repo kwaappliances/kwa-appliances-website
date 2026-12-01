@@ -1,6 +1,6 @@
 const fields = ["q", "category", "brand", "width", "finish", "fuelType", "installationType", "panelReady", "minPrice", "maxPrice"];
 
-const navigationLinks = new Map([["Designers","Clearance Center","https://www.kwaappliances.com/en/catalog/lq-y"],["Projects","Cleaning","/catalogue?category=Cleaning"],["Appliance Visualizer","Cooking","/catalogue?category=Cooking"],["Learning Centre","Refrigeration","/refrigeration/"]]);
+const navigationLinks = new Map([["Designers","Clearance Center","https://www.kwaappliances.com/en/catalog/lq-y"],["Projects","Cleaning","/catalogue?category=Cleaning"],["Appliance Visualizer","Cooking","/cooking/"],["Learning Centre","Refrigeration","/refrigeration/"]]);
 const categoryGroups = new Map([
   ["Refrigeration", /refrigerat|freezer|wine (?:cool|cellar|stor)|beverage cent|ice make/i],
   ["Cooking", /^(?:ranges?|rangetops?|cooktops?|wall ovens?|ovens?|microwaves?|warming drawers?|cooking)(?:\b|$)/i],
@@ -12,7 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initPromotionsCarousel();
   const page = document.body.dataset.page;
   if (page === "catalogue") initCatalogue();
-  if (page === "refrigeration") initRefrigeration();
+  if (page === "refrigeration") initApplianceDirectory("refrigeration", "Refrigeration", refrigerationTypes, refrigerationType);
+  if (page === "cooking") initApplianceDirectory("cooking", "Cooking", cookingTypes, cookingType);
   if (page === "product") initProduct();
   if (page === "admin") initAdmin();
 });
@@ -24,7 +25,10 @@ function initHomeNavigation() {
   if (!header) return;
   for (const link of nav?.querySelectorAll("a") || []) {
     const replacement = navigationLinks.get(link.textContent.trim());
-    if (!replacement) continue;
+    if (!replacement) {
+      if (link.textContent.trim() === "Cooking" && new URL(link.href).search === "?category=Cooking") link.href = sitePath("/cooking/");
+      continue;
+    }
     const [label, href] = replacement;
     link.textContent = label;
     link.href = href.startsWith("/") ? sitePath(href) : href;
@@ -611,10 +615,62 @@ function refrigerationType(product) {
   return "";
 }
 
-async function initRefrigeration() {
+
+const cookingTypes = new Map(Object.entries({
+  "bbqs-and-grills": { label: "BBQs and Grills" },
+  "cooktops": { label: "Cooktops" },
+  "microwaves": { label: "Microwaves" },
+  "pizza-ovens": { label: "Pizza Ovens" },
+  "ranges": { label: "Ranges" },
+  "side-burners": { label: "Side Burners" },
+  "wall-ovens": { label: "Single / Double / Combi Wall Ovens" },
+  "steam-ovens": { label: "Steam Ovens" },
+  "ventilation": { label: "Ventilation" },
+  "warming-drawers": { label: "Warming Drawers" }
+}));
+
+function cookingType(product) {
+  const category = (product.category || "").trim();
+  const type = (product.subcategory || "").trim();
+  const model = product.modelNumber || product.sku;
+  if (/\b(accessor(?:y|ies)|parts|cookware)\b/i.test(category)) return "";
+  if (/^ventilation$/i.test(category)) {
+    return /^(?:downdraft|hood inserts?|hoods?|range hoods?)$/i.test(type) ? "ventilation" : "";
+  }
+  if (/^outdoor pizza ovens?$/i.test(category)) return "pizza-ovens";
+  if (/^side burners and cookers$/i.test(category)) return "side-burners";
+  if (/^grills?$/i.test(category)) return "bbqs-and-grills";
+  if (/^outdoor$/i.test(category)) {
+    if (/^(?:gas grills?|charcoal(?: grills?)?|electric grills?|hybrid(?: grills?| natural gas| propane)|pellet grills?)$/i.test(type)) return "bbqs-and-grills";
+    if (/^hoods?$/i.test(type)) return "ventilation";
+    return "";
+  }
+  if (/^(?:cooktops?|rangetops?)$/i.test(category)) return "cooktops";
+  if (/^ranges?$/i.test(category)) return "ranges";
+  if (/^microwaves?$/i.test(category)) return "microwaves";
+  if (/^warming drawers?$/i.test(category)) return "warming-drawers";
+  if (/^steam ovens?$/i.test(type) || /^steam ovens?$/i.test(category)) return "steam-ovens";
+  if (/^(?:wall ovens?|ovens?)$/i.test(category)) return "wall-ovens";
+  if (!/^cooking$/i.test(category)) return "";
+
+  if (/^(?:single oven|double oven|combination oven|convection oven|induction oven|speed ovens?|wall ovens?)$/i.test(type)) return "wall-ovens";
+  if (/^(?:built-in|countertop|drawer|over-the-counter|over-the-range|microwaves?)$/i.test(type)) return "microwaves";
+  if (/^(?:24|27|30|36) inches$|^warming drawers?$/i.test(type)) return "warming-drawers";
+  if (/^pizza maker$/i.test(type)) return "pizza-ovens";
+  if (/^(?:dual fuel|ranges?)$/i.test(type)) return "ranges";
+  if (/^(?:gas|electric|induction|griddles?|cooktops?|rangetops?)$/i.test(type)) {
+    if (/\b(?:range|stove)\b/i.test(product.productName) && !/\b(?:range top|rangetop)\b/i.test(product.productName)) return "ranges";
+    if (/^(?:GR\d|DF\d|IR\d|PR[DG]?\d|[A-Z]{1,4}(?:PGR|EIR|PIR|PDR)\d|[A-Z]{1,3}(?:FG|FE|IS|GS)\d|[A-Z]{1,5}\d{2,3}[DF][A-Z]|KRI\d|KRG\d)/i.test(model) &&
+        !/\b(?:cooktop|rangetop)\b/i.test(product.productName)) return "ranges";
+    return "cooktops";
+  }
+  return "";
+}
+
+async function initApplianceDirectory(directory, department, types, classify) {
   const params = new URLSearchParams(location.search);
   const brand = params.get("brand") || "";
-  const category = refrigerationTypes.has(params.get("type")) ? params.get("type") : "";
+  const category = types.has(params.get("type")) ? params.get("type") : "";
   const count = document.getElementById("refrigeration-count");
   const compare = new Intl.Collator("en-CA", { sensitivity: "base", numeric: true }).compare;
   const pageSize = 48;
@@ -623,13 +679,13 @@ async function initRefrigeration() {
     if (name) query.set("brand", name);
     if (type) query.set("type", type);
     if (number > 1) query.set("page", String(number));
-    return sitePath("/refrigeration/") + (query.size ? "?" + query : "");
+    return sitePath("/" + directory + "/") + (query.size ? "?" + query : "");
   };
 
   try {
     const { products } = await loadStaticCatalogue();
-    const refrigeration = staticFilteredProducts(products, new URLSearchParams({ category: "Refrigeration" }))
-      .map(product => ({ product, type: refrigerationType(product) }))
+    const refrigeration = products.filter(product => product.visible !== false && (directory !== "refrigeration" || categoryGroups.get("Refrigeration").test(product.category)))
+      .map(product => ({ product, type: classify(product) }))
       .filter(entry => entry.type);
     const brands = new Map();
     const categories = new Map();
@@ -653,10 +709,10 @@ async function initRefrigeration() {
 
     document.getElementById("refrigeration-categories").innerHTML =
       sidebarLink("All categories", pageLink(brand, ""), countEntries([...categories]), !category) +
-      [...refrigerationTypes].filter(([type]) => categories.has(type) || type === category)
+      [...types].filter(([type]) => categories.has(type) || type === category)
         .map(([type, { label }]) => sidebarLink(label, pageLink(brand, type), categories.get(type) || 0, type === category)).join("");
 
-    const title = category ? refrigerationTypes.get(category).label : "Refrigeration";
+    const title = category ? types.get(category).label : department;
     const heading = brand ? brand + " " + title : title;
     document.getElementById("refrigeration-title").textContent = heading;
     document.title = heading + " | KWA Appliances";
@@ -667,7 +723,7 @@ async function initRefrigeration() {
       .sort((a, b) => compare(a.brand, b.brand) || compare(a.productName, b.productName) || compare(a.sku, b.sku));
     const total = listings.length;
     if (!total) {
-      count.textContent = "No refrigeration products match these filters.";
+      count.textContent = "No " + department.toLowerCase() + " products match these filters.";
       return;
     }
     const pages = Math.ceil(total / pageSize);
@@ -705,6 +761,6 @@ async function initRefrigeration() {
         (page < pages ? '<a href="' + esc(pageLink(brand, category, page + 1)) + '">Next</a>' : '');
     }
   } catch {
-    count.textContent = "Refrigeration listings are temporarily unavailable. Please reload to try again.";
+    count.textContent = department + " listings are temporarily unavailable. Please reload to try again.";
   }
 }
