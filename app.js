@@ -588,41 +588,86 @@ async function initPromotionsCarousel() {
   setActiveDot();
 }
 
+const refrigerationTypes = new Map([
+  ["beverage-centres", { label: "Beverage Centres", types: /^(?:beverage cent(?:er|re)s?|marine beverage centers|beer dispensers|combinations)$/i }],
+  ["compact-refrigerators", { label: "Compact Refrigerators", types: /^(?:compact(?: refrigerators?)?|drawers|refrigerator drawers?|undercounter(?: refrigerators?)?)$/i }],
+  ["freezers", { label: "Freezers", types: /^(?:upright(?: freezers?)?|chest(?: freezers?)?|all freezers?|freezers?|freezer columns?)$/i }],
+  ["full-size-refrigerators", { label: "Full Size Refrigerators", types: /^(?:all refrigerators?|bottom freezer|top freezer|french [3456]-door|side-by-side|refrigerator and freezer combo|refrigeration with wine storage|refrigerators?|refrigerator columns?|french door)$/i }],
+  ["ice-makers", { label: "Ice Makers", types: /^ice makers?$/i }],
+  ["wine-storage", { label: "Wine Storage", types: /^(?:(?:\d+[-–]\d+|\d+\+) bottles|wine coolers?|wine cellars?|wine storage|wine refrigerators?)$/i }]
+]);
+
+function refrigerationType(product) {
+  const category = (product.category || "").trim();
+  const type = (product.subcategory || category).trim();
+  if (/^wine storage$/i.test(category) && /^(drawers|undercounter)$/i.test(type)) return "wine-storage";
+  if (/^refrigeration$/i.test(category) && /^(built-in|freestanding)$/i.test(type)) {
+    return /^(?:GI15|WUI|KUI|JUI|MIM|UIM)/i.test(product.modelNumber || product.sku)
+      ? "ice-makers" : "compact-refrigerators";
+  }
+  for (const [slug, entry] of refrigerationTypes) {
+    if (entry.types.test(type)) return slug;
+  }
+  return "";
+}
+
 async function initRefrigeration() {
   const params = new URLSearchParams(location.search);
   const brand = params.get("brand") || "";
+  const category = refrigerationTypes.has(params.get("type")) ? params.get("type") : "";
   const count = document.getElementById("refrigeration-count");
   const compare = new Intl.Collator("en-CA", { sensitivity: "base", numeric: true }).compare;
   const pageSize = 48;
-  const pageLink = (name, number = 1) => {
+  const pageLink = (name, type, number = 1) => {
     const query = new URLSearchParams();
     if (name) query.set("brand", name);
+    if (type) query.set("type", type);
     if (number > 1) query.set("page", String(number));
     return sitePath("/refrigeration/") + (query.size ? "?" + query : "");
   };
 
   try {
     const { products } = await loadStaticCatalogue();
-    const refrigeration = staticFilteredProducts(products, new URLSearchParams({ category: "Refrigeration" }));
+    const refrigeration = staticFilteredProducts(products, new URLSearchParams({ category: "Refrigeration" }))
+      .map(product => ({ product, type: refrigerationType(product) }))
+      .filter(entry => entry.type);
     const brands = new Map();
-    for (const product of refrigeration) {
-      brands.set(product.brand, (brands.get(product.brand) || 0) + 1);
+    const categories = new Map();
+    for (const { product, type } of refrigeration) {
+      if (!category || category === type) {
+        brands.set(product.brand, (brands.get(product.brand) || 0) + 1);
+      }
+      if (!brand || brand === product.brand) {
+        categories.set(type, (categories.get(type) || 0) + 1);
+      }
     }
-    const entries = [["", refrigeration.length], ...[...brands].sort(([a], [b]) => compare(a, b))];
-    document.getElementById("refrigeration-brands").innerHTML = entries.map(([name, total]) =>
-      '<li><a href="' + esc(pageLink(name)) + '"' + (name === brand ? ' aria-current="page"' : '') +
-      '><span>' + esc(name || "All brands") + '</span><span>' + total.toLocaleString("en-CA") + '</span></a></li>'
-    ).join("");
+    const countEntries = (entries) => entries.reduce((sum, [, total]) => sum + total, 0);
+    const sidebarLink = (label, href, total, selected) =>
+      '<li><a href="' + esc(href) + '"' + (selected ? ' aria-current="page"' : '') +
+      '><span>' + esc(label) + '</span><span>' + total.toLocaleString("en-CA") + '</span></a></li>';
+    const brandEntries = [...brands].sort(([a], [b]) => compare(a, b));
+    if (brand && !brands.has(brand)) brandEntries.unshift([brand, 0]);
+    document.getElementById("refrigeration-brands").innerHTML =
+      sidebarLink("All brands", pageLink("", category), countEntries([...brands]), !brand) +
+      brandEntries.map(([name, total]) => sidebarLink(name, pageLink(name, category), total, name === brand)).join("");
 
-    if (brand) {
-      document.getElementById("refrigeration-title").textContent = brand + " Refrigeration";
-      document.title = brand + " Refrigeration | KWA Appliances";
-    }
-    const listings = (brand ? refrigeration.filter(product => product.brand === brand) : refrigeration)
+    document.getElementById("refrigeration-categories").innerHTML =
+      sidebarLink("All categories", pageLink(brand, ""), countEntries([...categories]), !category) +
+      [...refrigerationTypes].filter(([type]) => categories.has(type) || type === category)
+        .map(([type, { label }]) => sidebarLink(label, pageLink(brand, type), categories.get(type) || 0, type === category)).join("");
+
+    const title = category ? refrigerationTypes.get(category).label : "Refrigeration";
+    const heading = brand ? brand + " " + title : title;
+    document.getElementById("refrigeration-title").textContent = heading;
+    document.title = heading + " | KWA Appliances";
+
+    const listings = refrigeration
+      .filter(({ product, type }) => (!brand || product.brand === brand) && (!category || type === category))
+      .map(({ product }) => product)
       .sort((a, b) => compare(a.brand, b.brand) || compare(a.productName, b.productName) || compare(a.sku, b.sku));
     const total = listings.length;
     if (!total) {
-      count.textContent = "No refrigeration products found for this brand.";
+      count.textContent = "No refrigeration products match these filters.";
       return;
     }
     const pages = Math.ceil(total / pageSize);
@@ -655,9 +700,9 @@ async function initRefrigeration() {
 
     if (pages > 1) {
       document.getElementById("refrigeration-pages").innerHTML =
-        (page > 1 ? '<a href="' + esc(pageLink(brand, page - 1)) + '">Previous</a>' : '') +
+        (page > 1 ? '<a href="' + esc(pageLink(brand, category, page - 1)) + '">Previous</a>' : '') +
         '<span>Page ' + page + ' of ' + pages + '</span>' +
-        (page < pages ? '<a href="' + esc(pageLink(brand, page + 1)) + '">Next</a>' : '');
+        (page < pages ? '<a href="' + esc(pageLink(brand, category, page + 1)) + '">Next</a>' : '');
     }
   } catch {
     count.textContent = "Refrigeration listings are temporarily unavailable. Please reload to try again.";
