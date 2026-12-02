@@ -811,9 +811,12 @@ async function initClearance() {
     const offers = (await response.json()).filter(offer => offer.active !== false);
     const price = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" });
     grid.innerHTML = offers.map(offer =>
-      '<article class="refrigeration-card"><div class="refrigeration-thumbnail"><img loading="lazy" src="' + esc(offer.image) + '" alt="' + esc(offer.brand + ' ' + offer.model) +
-      '"></div><strong>' + esc(offer.brand) + '</strong><h2>' + esc(offer.title) + '</h2><small>' + esc(offer.model) +
-      '</small><strong style="font-size:1.2rem">' + price.format(offer.price) + '</strong>' +
+      '<article class="refrigeration-card">' +
+      (offer.image ? '<div class="refrigeration-thumbnail"><img loading="lazy" src="' + esc(offer.image) + '" alt="' + esc(offer.brand + ' ' + offer.model) + '"></div>' : '') +
+      '<strong>' + esc(offer.brand) + '</strong><h2>' + esc(offer.title) + '</h2><small>' + esc(offer.model) +
+      '</small>' + (offer.finish ? '<small>' + esc(offer.finish) + '</small>' : '') +
+      (offer.condition ? '<small>' + esc(offer.condition) + '</small>' : '') +
+      '<strong style="font-size:1.2rem">' + price.format(offer.price) + '</strong>' +
       (offer.savings ? '<strong style="font-size:1.15rem;color:#9c251c">' + esc(offer.savings) + '</strong>' : '') +
       '<a class="button dark" href="' + quoteLink(offer.model) + '">Ask About This Offer</a></article>'
     ).join("") || "<p>No clearance offers are listed right now.</p>";
