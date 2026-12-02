@@ -812,11 +812,12 @@ async function initClearance() {
     const price = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" });
     grid.innerHTML = offers.map(offer =>
       '<article class="refrigeration-card">' +
+      (offer.damageNotes ? '<div class="factory-blemish-banner">Factory Blemish</div>' : '') +
       (offer.image ? '<div class="refrigeration-thumbnail"><img loading="lazy" src="' + esc(offer.image) + '" alt="' + esc(offer.brand + ' ' + offer.model) + '"></div>' : '') +
       (offer.imageNote ? '<small>' + esc(offer.imageNote) + '</small>' : '') +
       '<strong>' + esc(offer.brand) + '</strong><h2>' + esc(offer.title) + '</h2><small>' + esc(offer.model) +
       '</small>' + (offer.finish ? '<small>' + esc(offer.finish) + '</small>' : '') +
-      (offer.condition ? '<small>' + esc(offer.condition) + '</small>' : '') +
+      (offer.damageNotes ? clearanceDamage(offer.damageNotes) : offer.condition ? '<small>' + esc(offer.condition) + '</small>' : '') +
       '<strong style="font-size:1.2rem">' + (offer.msp ? 'MSP ' + price.format(offer.msp) : price.format(offer.price)) + '</strong>' +
       (offer.savings ? '<strong style="font-size:1.15rem;color:#9c251c">' + esc(offer.savings) + '</strong>' : '') +
       '<a class="button dark" href="' + quoteLink(offer.model) + '">Ask About This Offer</a></article>'
@@ -824,4 +825,11 @@ async function initClearance() {
   } catch {
     grid.textContent = "Clearance offers are temporarily unavailable. Call 416-651-0075 for current offers.";
   }
+}
+
+function clearanceDamage(notes) {
+  const missing = "Damage details unavailable for this unit.";
+  if (notes.length === 1) return '<p class="clearance-damage">' + esc(notes[0] || missing) + '</p>';
+  return '<details class="clearance-damage" open><summary>Damage by unit</summary><ol>' +
+    notes.map(note => '<li>' + esc(note || missing) + '</li>').join("") + '</ol></details>';
 }

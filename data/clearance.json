@@ -70,7 +70,14 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/705911_1.jpg",
-    "msp": 6059
+    "msp": 6059,
+    "damageNotes": [
+      "Dent on left side door front, left cabinet end and cabinet back.",
+      "Dent on left cabinet end. Scratches on cabinet top.",
+      "Both cabinet ends scratched. Cabinet top dented.",
+      "Dent on left end and top of left end.",
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -81,7 +88,10 @@
     "finish": "SS-PEWTER HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/705911_1.jpg",
     "msp": 6559,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Both cabinet ends and top scratched."
+    ]
   },
   {
     "brand": "True Residential",
@@ -91,7 +101,21 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/705910_1.jpg",
-    "msp": 6059
+    "msp": 6059,
+    "damageNotes": [
+      "Dents and scratches on cabinet top.",
+      "Pop rivet on door due to missing back up plate.",
+      "Dents on cabinet top and on right cabinet end.",
+      "Scratch on top of left cabinet end. Dents on cabinet top, top of right cabinet end and top front face of cabinet.",
+      "Dent/flaw on top left cabinet end.",
+      "Dent on back of left cabinet end.",
+      "Crack in plastic on right top corner of gasket base.",
+      "Scratches on right tank wall and door. Dent on cabinet front.",
+      "Right cabinet end buckled.",
+      "Dents on both cabinet ends and back.",
+      "Multiple dents on cabinet back and ends.",
+      "Dents on cabinet top."
+    ]
   },
   {
     "brand": "True Residential",
@@ -101,7 +125,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://true-caliber.com/wp-content/uploads/2025/01/TR-24BEV-L-SG-A_TRL_HR-328x1024.jpg",
-    "msp": 18089
+    "msp": 18089,
+    "damageNotes": [
+      "Dent on side tank walls and door front."
+    ]
   },
   {
     "brand": "True Residential",
@@ -112,7 +139,10 @@
     "finish": "UMATTE BLK-BRASS HWR",
     "image": "https://true-caliber.com/wp-content/uploads/2025/01/TR-24BEV-R-SG-A_TRL_HR-328x1024.jpg",
     "msp": 20839,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Crease/dent on right tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -122,7 +152,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://true-caliber.com/wp-content/uploads/2025/01/TR-24DZW-R-SG-A_TRL_HR-328x1024.jpg",
-    "msp": 18089
+    "msp": 18089,
+    "damageNotes": [
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -132,7 +165,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://true-caliber.com/wp-content/uploads/2025/01/TR-24FRZ-R-SS-A_TRL_HR-328x1024.jpg",
-    "msp": 18089
+    "msp": 18089,
+    "damageNotes": [
+      "Dents on tank floor."
+    ]
   },
   {
     "brand": "True Residential",
@@ -143,7 +179,10 @@
     "finish": "UMATTE BLK-PEWTER HWR",
     "image": "https://true-caliber.com/wp-content/uploads/2025/01/TR-24REF-R-SS-A_TRL_HR-328x1024.jpg",
     "msp": 20839,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -154,7 +193,10 @@
     "finish": "JUNIPER-BRASS HWR/LOCK",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699124_1.jpg",
     "msp": 22598,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -165,7 +207,10 @@
     "finish": "JUNIPER-BRASS HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699124_1.jpg",
     "msp": 22199,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Scratches on all painted surfaces."
+    ]
   },
   {
     "brand": "True Residential",
@@ -176,7 +221,10 @@
     "finish": "JUNIPER-PEWTER HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699124_1.jpg",
     "msp": 22199,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Hole in left tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -187,7 +235,12 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699018_1.jpg",
     "msp": 19449,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Dent / crease on right front facing and side of front facing. Scratch on rainshield.",
+      "Dent on cabinet front on left corner. Plastic is discolored on top front.",
+      "Tank floor dented."
+    ]
   },
   {
     "brand": "True Residential",
@@ -198,7 +251,10 @@
     "finish": "ANTQWHT-GOLD HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699018_1.jpg",
     "msp": 22199,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -209,7 +265,10 @@
     "finish": "SAFFRON YELLOW-SS HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699018_1.jpg",
     "msp": 20449,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Debris in paint on cabinet front along top plastic. Light cover of paint on door back. Paint chipped in top corners of cabinet end and header. End cap different shade."
+    ]
   },
   {
     "brand": "True Residential",
@@ -220,7 +279,10 @@
     "finish": "JUNIPER-COPPER HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699018_1.jpg",
     "msp": 22199,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Dent and buff marks on right tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -231,7 +293,10 @@
     "finish": "SS-SS HWR/LOCK",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699018_1.jpg",
     "msp": 19709,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Dents on left front facing. Crease on right side of front facing."
+    ]
   },
   {
     "brand": "True Residential",
@@ -242,7 +307,10 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/448109_1.jpg",
     "msp": 19449,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Right front corner sunk inward."
+    ]
   },
   {
     "brand": "True Residential",
@@ -253,7 +321,10 @@
     "finish": "COBALT BLUE-COPPER HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/448109_1.jpg",
     "msp": 22199,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Dents in tank top next to evap cover."
+    ]
   },
   {
     "brand": "True Residential",
@@ -264,7 +335,10 @@
     "finish": "BLUESTONE-SS HWR",
     "image": "https://true-caliber.com/wp-content/uploads/2023/02/TR-30RBF-L-SG-A_Stainless-1.png",
     "msp": 24919,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Drawer bottoms scratched. Top door glass scratched."
+    ]
   },
   {
     "brand": "True Residential",
@@ -274,7 +348,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://true-caliber.com/wp-content/uploads/2023/02/TR-30RBF-L-SS-A_Stainless.png",
-    "msp": 23919
+    "msp": 23919,
+    "damageNotes": [
+      "Dent on right tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -284,7 +361,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://true-caliber.com/wp-content/uploads/2023/02/TR-30RBF-R-SG-A_Stainless-1.png",
-    "msp": 23919
+    "msp": 23919,
+    "damageNotes": [
+      "Dent on right tank wall. Light scratches on tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -294,7 +374,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://true-caliber.com/wp-content/uploads/2023/02/TR-30RBF-R-SS-A_Stainless.png",
-    "msp": 23919
+    "msp": 23919,
+    "damageNotes": [
+      "Scratch on top front face. Dent on right cabinet front face. Door back buffed."
+    ]
   },
   {
     "brand": "True Residential",
@@ -305,7 +388,10 @@
     "finish": "BLK-SS HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/448093_1.jpg",
     "msp": 20449,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Dent on left tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -316,7 +402,10 @@
     "finish": "UMATTE BLK-SS HWR/LOCK",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/448093_1.jpg",
     "msp": 20709,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Scratch in right tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -327,7 +416,10 @@
     "finish": "BLK-BRASS HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/448094_1.jpg",
     "msp": 22199,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Dent / crease on left tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -338,7 +430,10 @@
     "finish": "MATTE WHT-GOLD HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/448094_1.jpg",
     "msp": 22199,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Dents on left tank wall. Front of door painted by middle hinge."
+    ]
   },
   {
     "brand": "True Residential",
@@ -349,7 +444,10 @@
     "finish": "BLK-SS HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/448062_1.jpg",
     "msp": 20449,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Dent on right tank wall. Dent and imperfections on door front. Scuffs on left rainshield end."
+    ]
   },
   {
     "brand": "True Residential",
@@ -360,7 +458,10 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/448051_1.jpg",
     "msp": 19449,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Dents on left tank wall and side of door front. Scratch on door front."
+    ]
   },
   {
     "brand": "True Residential",
@@ -371,7 +472,10 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/562540_1.jpg",
     "msp": 21529,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Dent on right front cabinet face. Door back scuffed and dented."
+    ]
   },
   {
     "brand": "True Residential",
@@ -382,7 +486,10 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/562542_1.jpg",
     "msp": 21529,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Crease of top front of left facing."
+    ]
   },
   {
     "brand": "True Residential",
@@ -392,7 +499,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://true-caliber.com/wp-content/uploads/2022/01/BottomFreezer_LH_Stainless.png",
-    "msp": 25999
+    "msp": 25999,
+    "damageNotes": [
+      "Rippling on cabinet face."
+    ]
   },
   {
     "brand": "True Residential",
@@ -403,7 +513,10 @@
     "finish": "JUNIPER-SS HWR",
     "image": "https://true-caliber.com/wp-content/uploads/2022/01/BottomFreezer_LH_Stainless.png",
     "msp": 26999,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Powder coat scratched on door and door frame."
+    ]
   },
   {
     "brand": "True Residential",
@@ -414,7 +527,10 @@
     "finish": "JUNIPER-SS HWR",
     "image": "https://true-caliber.com/wp-content/uploads/2022/01/BottomFreezer_RH_Stainless.png",
     "msp": 26999,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -425,7 +541,10 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/562528_1.jpg",
     "msp": 21529,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Cabinet and right cabinet end scratched and scuffed."
+    ]
   },
   {
     "brand": "True Residential",
@@ -436,7 +555,10 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/562496_1.jpg",
     "msp": 21529,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Dent on cabinet front and left side of cabinet front under middle hinge."
+    ]
   },
   {
     "brand": "True Residential",
@@ -447,7 +569,10 @@
     "finish": "UMATTE BLK-SS HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/562496_1.jpg",
     "msp": 22529,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Dent/flaw on left tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -458,7 +583,12 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/562538_1.jpg",
     "msp": 21529,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Crease on top left cabinet front face/ Plastic deformed in top left corner. Dent on header front right side.",
+      "Left cabinet end dented. Right cabinet end buckled at bottom.",
+      "Dent on left tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -469,7 +599,11 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/562475_1.jpg",
     "msp": 21529,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Scratches on both side of tank walls. Weld marks on door back corner.",
+      "Crease/dents in top left corner of cabinet front facing. Plastic deformity in top left corner."
+    ]
   },
   {
     "brand": "True Residential",
@@ -480,7 +614,10 @@
     "finish": "BLK-SS HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/562475_1.jpg",
     "msp": 22529,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Crease/dents on right tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -491,7 +628,10 @@
     "finish": "CHAMPAGNE-SS HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/562475_1.jpg",
     "msp": 22529,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Bottom crisper and door back scratched."
+    ]
   },
   {
     "brand": "True Residential",
@@ -501,7 +641,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699546_1.jpg",
-    "msp": 5439
+    "msp": 5439,
+    "damageNotes": [
+      "Both cabinet ends and cabinet top left end dented.",
+      "Tank step is 1/4\" out from top to bottom and side to side."
+    ]
   },
   {
     "brand": "True Residential",
@@ -511,7 +655,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699652_1.jpg",
-    "msp": 5439
+    "msp": 5439,
+    "damageNotes": [
+      "Dents on left tank wall."
+    ]
   },
   {
     "brand": "True Residential",
@@ -522,7 +669,21 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706768_1.jpg",
     "msp": 8369,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Multiple dents on cabinet top. Gap on front of cabinet.",
+      "Dent on front face and on cabinet top.",
+      "Dent on front face of left end. Dent on top edge of top drawer.",
+      "Flaw on right end. Dents on top of cabinet.",
+      "Delamination right end. Front of right end top right corner not flush with cabinet.",
+      "Top not flush with ends. Gapped on both sides.",
+      "Top not flush with ends on both sides. Plastic curved outward and gapped.",
+      "Crease on top left front facing.",
+      "Dents on top of cabinet. Front top not flush with front of end in both corners.",
+      "Crease/dent on cabinet top and on right side of cabinet top. Dent on cabinet back.",
+      "Dent on top front, right end and top of right end.",
+      "Cabinet face plastic not sitting flush."
+    ]
   },
   {
     "brand": "True Residential",
@@ -533,7 +694,10 @@
     "finish": "SS-COPPER HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706768_1.jpg",
     "msp": 8869,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Multiple dents on top of cabinet. Buff marks on top of cabinet."
+    ]
   },
   {
     "brand": "True Residential",
@@ -543,7 +707,24 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706768_1.jpg",
-    "msp": 8369
+    "msp": 8369,
+    "damageNotes": [
+      "Gaps in gasket base plastic. Dents on cabinet back.",
+      "Crease on top of right end. Dent/crease on left end. Dents on back of right end. Dents on cabinet back.",
+      "Dent/crease on left end.",
+      "Both drawers scratched. Both ends dented. Top scratched.",
+      "Dent/uneven plastic miter in top left corner of cabinet front. Scratches on cabinet top.",
+      "Bowed plastic top of cabinet face. Gap where cabinet top meets ends.",
+      "Wave/dent on cabinet top.",
+      "Crease/dent on cabinet top. Dent on back of left cabinet end.",
+      "Dent on cabinet top and left cabinet end. Scratches on top of right cabinet end.",
+      "Cabinet top delaminated. Scratches on cabinet top, cabinet front plastic and drawer frames.",
+      "Scratches on left cabinet end. Crease/dents on cabinet top.",
+      "Flaw in metal on left cabinet end. Scratches on cabinet back and on trim.",
+      "Dent on right cabinet end. Scratch/dent on top drawer on front. Gap in cabinet top front facing where top meets cabinet end.",
+      "Dent and scratches on cabinet top and cabinet back.",
+      "Dent on cabinet back and left cabinet end. Scratches on right cabinet end, cabinet top and top drawer."
+    ]
   },
   {
     "brand": "True Residential",
@@ -554,7 +735,11 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706918_1.jpg",
     "msp": 8259,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "Dents to interior right side. Plastic uneven on face of unit.",
+      "Scratches on left tank side. Scratches on interior plastic trim. Back leg on left end bent out."
+    ]
   },
   {
     "brand": "True Residential",
@@ -564,7 +749,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706918_1.jpg",
-    "msp": 8259
+    "msp": 8259,
+    "damageNotes": [
+      "Dent on side/top of right end. Dent on top of left end. Crease/dent on top.",
+      "Gap on tank floor/step seam. Scratch on cabinet top."
+    ]
   },
   {
     "brand": "True Residential",
@@ -574,7 +763,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706923_1.jpg",
-    "msp": 7069
+    "msp": 7069,
+    "damageNotes": [
+      "Orange streaks on ice bin."
+    ]
   },
   {
     "brand": "True Residential",
@@ -584,7 +776,12 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706928_1.jpg",
-    "msp": 6859
+    "msp": 6859,
+    "damageNotes": [
+      "Tank bottom dented. Left end dented. Right end scratched.",
+      "Left cabinet end and back dented. Cabinet top scratched.",
+      "Dent on top of left cabinet end. Scratches on cabinet top and top of right cabinet end."
+    ]
   },
   {
     "brand": "True Residential",
@@ -594,7 +791,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706926_1.jpg",
-    "msp": 6859
+    "msp": 6859,
+    "damageNotes": [
+      "Crease of top of left cabinet end. Wave/dent on top of cabinet.",
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -604,7 +805,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706936_1.jpg",
-    "msp": 5459
+    "msp": 5459,
+    "damageNotes": [
+      "Dent on tank step."
+    ]
   },
   {
     "brand": "True Residential",
@@ -614,7 +818,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706937_1.jpg",
-    "msp": 5459
+    "msp": 5459,
+    "damageNotes": [
+      "Dents on cabinet top.",
+      "Dent on right cabinet end."
+    ]
   },
   {
     "brand": "True Residential",
@@ -624,7 +832,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/706933_1.jpg",
-    "msp": 5459
+    "msp": 5459,
+    "damageNotes": [
+      "Dent on cabinet top. Scratch on cabinet front."
+    ]
   },
   {
     "brand": "True Residential",
@@ -635,7 +846,10 @@
     "finish": "SS-PEWTER HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707221_1.jpg",
     "msp": 7699,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Cabinet top and both cabinet ends scratched."
+    ]
   },
   {
     "brand": "True Residential",
@@ -645,7 +859,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707220_1.jpg",
-    "msp": 6879
+    "msp": 6879,
+    "damageNotes": [
+      "Dents on tank floor."
+    ]
   },
   {
     "brand": "True Residential",
@@ -655,7 +872,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707223_1.jpg",
-    "msp": 7199
+    "msp": 7199,
+    "damageNotes": [
+      "Dents on tank floor and cabinet top. Tank gap at floor.",
+      "Dent/scratches on cabinet top. Dent on tank bottom and right cabinet end."
+    ]
   },
   {
     "brand": "True Residential",
@@ -665,7 +886,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707228_1.jpg",
-    "msp": 7589
+    "msp": 7589,
+    "damageNotes": [
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -675,7 +899,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/705914_1.jpg",
-    "msp": 7899
+    "msp": 7899,
+    "damageNotes": [
+      "Dent and roller marks on cabinet top.",
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -686,7 +914,10 @@
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707244_1.jpg",
     "msp": 5459,
-    "imageNote": "Representative catalogue photo"
+    "imageNote": "Representative catalogue photo",
+    "damageNotes": [
+      "No backup plate behind hinge. Used pop rivet on top of left end to hold. Used rev-nut behind hinge. Light dent on door back."
+    ]
   },
   {
     "brand": "True Residential",
@@ -696,7 +927,21 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707246_1.jpg",
-    "msp": 5769
+    "msp": 5769,
+    "damageNotes": [
+      "Dents on tank floor.",
+      "Dent on right side of door. Crease on cabinet top.",
+      "Dent on tank floor.",
+      "Interior scratched and dented.",
+      "Dent on tank floor. Scratch to cabinet front at the top right.",
+      "Scratches on cabinet front. Dents on tank floor and right cabinet end.",
+      "Dent on cabinet back and both cabinet ends.",
+      "Plastic alignment top left corner.",
+      "Scratch on left tank wall. Dent on cabinet back and top.",
+      "Cabinet back, tank step and tank floor dented. Scratches to tank floor, tank step and left tank wall.",
+      null,
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -706,7 +951,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707251_1.jpg",
-    "msp": 5769
+    "msp": 5769,
+    "damageNotes": [
+      "Scratches on right tank side.",
+      "Dents to right cabinet end, top corner."
+    ]
   },
   {
     "brand": "True Residential",
@@ -716,7 +965,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707241_1.jpg",
-    "msp": 5459
+    "msp": 5459,
+    "damageNotes": [
+      "No back up plate. Added pop rivets to top of both cabinet ends.",
+      "Dent on tank step."
+    ]
   },
   {
     "brand": "True Residential",
@@ -726,7 +979,20 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707248_1.jpg",
-    "msp": 5769
+    "msp": 5769,
+    "damageNotes": [
+      "Dents and scratches on cabinet back.",
+      "Multiple dents on cabinet back and ends.",
+      "Roller marks on cabinet top. Dents on left cabinet end and back.",
+      "Dent on front face. Gap in top plastic trim.",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -737,7 +1003,10 @@
     "finish": "SS-PEWTER HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707248_1.jpg",
     "msp": 6269,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Cabinet top and left end scratched."
+    ]
   },
   {
     "brand": "True Residential",
@@ -747,7 +1016,20 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707250_1.jpg",
-    "msp": 5769
+    "msp": 5769,
+    "damageNotes": [
+      "Cabinet top dented and scratched.",
+      "Multiple dents on cabinet top and right cabinet end.",
+      "Dent/crease on left cabinet end and dent on cabinet back.",
+      "Scratches on both side tank walls.",
+      "Crease and dent on cabinet top. Scratches on cabinet top by hinge.",
+      "Dents and roller marks on cabinet top.",
+      "Dents on cabinet top and right cabinet end.",
+      "Dents to both cabinet ends at the back. Dent on cabinet top.",
+      null,
+      null,
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -758,7 +1040,10 @@
     "finish": "ESPRESSO-BRASS HWR",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699675_1.jpg",
     "msp": 7319,
-    "imageNote": "Standard-finish catalogue photo"
+    "imageNote": "Standard-finish catalogue photo",
+    "damageNotes": [
+      "Top & bottom interior drawer scratched. Exterior scratched."
+    ]
   },
   {
     "brand": "True Residential",
@@ -768,7 +1053,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699675_1.jpg",
-    "msp": 6129
+    "msp": 6129,
+    "damageNotes": [
+      "Both drawer bottoms scratched.",
+      "Dent on tank step/floor."
+    ]
   },
   {
     "brand": "True Residential",
@@ -778,7 +1067,12 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699715_1.jpg",
-    "msp": 5019
+    "msp": 5019,
+    "damageNotes": [
+      "Scratches and dent on tank floor.",
+      "Extra hole. Filled with rivnut.",
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -788,7 +1082,13 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699154_1.jpg",
-    "msp": 5129
+    "msp": 5129,
+    "damageNotes": [
+      "Minor scratches and dings.",
+      "Minor scratches.",
+      "Dents on tank floor.",
+      "Dent and scuff/scratches on tank floor."
+    ]
   },
   {
     "brand": "True Residential",
@@ -798,7 +1098,14 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699163_1.jpg",
-    "msp": 5019
+    "msp": 5019,
+    "damageNotes": [
+      "Dent in left tank wall.",
+      "Scratches on tank floor.",
+      "Dent/crease on tank floor.",
+      "Crease/dent on tank floor.",
+      "Dents on back of door and tank step. Scratches on tank floor and cabinet top."
+    ]
   },
   {
     "brand": "True Residential",
@@ -808,7 +1115,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699653_1.jpg",
-    "msp": 6229
+    "msp": 6229,
+    "damageNotes": [
+      "Minor scratches and dents."
+    ]
   },
   {
     "brand": "True Residential",
@@ -818,7 +1128,10 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/699663_1.jpg",
-    "msp": 6229
+    "msp": 6229,
+    "damageNotes": [
+      "Top right end dented."
+    ]
   },
   {
     "brand": "True Residential",
@@ -828,7 +1141,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707256_1.jpg",
-    "msp": 5859
+    "msp": 5859,
+    "damageNotes": [
+      "Dents on floor and step.",
+      "Dent on floor."
+    ]
   },
   {
     "brand": "True Residential",
@@ -838,7 +1155,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707255_1.jpg",
-    "msp": 6179
+    "msp": 6179,
+    "damageNotes": [
+      "Crease on back of right tend. Dent on cabinet top.",
+      "Dent on left cabinet end. Scratch on right cabinet end."
+    ]
   },
   {
     "brand": "True Residential",
@@ -848,7 +1169,13 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707253_1.jpg",
-    "msp": 6189
+    "msp": 6189,
+    "damageNotes": [
+      "Flaws/dents on cabinet top and right cabinet end.",
+      "Dent on the cabinet front left side.",
+      "Dents on left cabinet end.",
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -858,7 +1185,11 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/705919_1.jpg",
-    "msp": 6869
+    "msp": 6869,
+    "damageNotes": [
+      "Dent on front of cabinet end. Flaw/scratch on left cabinet end.",
+      null
+    ]
   },
   {
     "brand": "True Residential",
@@ -868,7 +1199,12 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/705917_1.jpg",
-    "msp": 6869
+    "msp": 6869,
+    "damageNotes": [
+      "Dent on bock of right cabinet end. Crease along edge of right cabinet end.",
+      "Dent on left cabinet end.",
+      "Dent on cabinet front."
+    ]
   },
   {
     "brand": "True Residential",
@@ -878,6 +1214,9 @@
     "condition": "Factory blemished",
     "finish": "",
     "image": "https://imgres.tailbase.com/rzdimg/prods/400/707664_1.jpg",
-    "msp": 6549
+    "msp": 6549,
+    "damageNotes": [
+      "Warped plastic on left gasket base."
+    ]
   }
 ]
