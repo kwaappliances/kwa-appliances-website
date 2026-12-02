@@ -813,10 +813,11 @@ async function initClearance() {
     grid.innerHTML = offers.map(offer =>
       '<article class="refrigeration-card">' +
       (offer.image ? '<div class="refrigeration-thumbnail"><img loading="lazy" src="' + esc(offer.image) + '" alt="' + esc(offer.brand + ' ' + offer.model) + '"></div>' : '') +
+      (offer.imageNote ? '<small>' + esc(offer.imageNote) + '</small>' : '') +
       '<strong>' + esc(offer.brand) + '</strong><h2>' + esc(offer.title) + '</h2><small>' + esc(offer.model) +
       '</small>' + (offer.finish ? '<small>' + esc(offer.finish) + '</small>' : '') +
       (offer.condition ? '<small>' + esc(offer.condition) + '</small>' : '') +
-      '<strong style="font-size:1.2rem">' + price.format(offer.price) + '</strong>' +
+      '<strong style="font-size:1.2rem">' + (offer.msp ? 'MSP ' + price.format(offer.msp) : price.format(offer.price)) + '</strong>' +
       (offer.savings ? '<strong style="font-size:1.15rem;color:#9c251c">' + esc(offer.savings) + '</strong>' : '') +
       '<a class="button dark" href="' + quoteLink(offer.model) + '">Ask About This Offer</a></article>'
     ).join("") || "<p>No clearance offers are listed right now.</p>";
