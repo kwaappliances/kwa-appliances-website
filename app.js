@@ -1,6 +1,11 @@
 const fields = ["q", "category", "brand", "width", "finish", "fuelType", "installationType", "panelReady", "minPrice", "maxPrice"];
 
-const navigationLinks = new Map([["Designers","Clearance Center","/clearance/"],["Projects","Cleaning","/cleaning/"],["Appliance Visualizer","Cooking","/cooking/"],["Learning Centre","Refrigeration","/refrigeration/"]]);
+const navigationLinks = new Map([
+  ["Designers", ["Clearance Center", "/clearance/"]],
+  ["Projects", ["Cleaning", "/cleaning/"]],
+  ["Appliance Visualizer", ["Cooking", "/cooking/"]],
+  ["Learning Centre", ["Refrigeration", "/refrigeration/"]]
+]);
 const categoryGroups = new Map([
   ["Refrigeration", /refrigerat|freezer|wine (?:cool|cellar|stor)|beverage cent|ice make/i],
   ["Cooking", /^(?:ranges?|rangetops?|cooktops?|wall ovens?|ovens?|microwaves?|warming drawers?|cooking)(?:\b|$)/i],
