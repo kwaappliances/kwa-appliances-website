@@ -35,7 +35,21 @@
       }
       .builder-savings h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
       .builder-savings p { margin-bottom: 0; max-width: 72ch; }
-      .builder-intro .hero-actions { margin: 12px 0; }
+      .builder-intro-actions {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: clamp(16px, 2vw, 32px);
+        width: min(100%, 1540px);
+        margin: 12px 0;
+      }
+      .builder-intro-actions p { margin: 0 auto; }
+      @media (max-width: 760px) {
+        .builder-intro-actions {
+          grid-template-columns: 1fr;
+          justify-items: center;
+        }
+      }
       @media (max-width: 1050px) {
         .builder-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       }
@@ -69,10 +83,11 @@
       <section class="final-cta luxury-final builder-intro" aria-labelledby="section-title">
         <p class="eyebrow">Builder Programs</p>
         <h1 id="section-title">We take appliances off your plate.</h1>
-        <div class="hero-actions">
+        <div class="builder-intro-actions">
+          <a class="button primary" href="/contact/#inquiry-title">Ask About Builder Programs</a>
+          <p>Your clients work with one K.W.A. Appliances advisor from selection through installation. We handle the appliance details, payments and on-site coordination so you can focus on the build.</p>
           <a class="button primary" href="/contact/#inquiry-title">Ask About Builder Programs</a>
         </div>
-        <p>Your clients work with one K.W.A. Appliances advisor from selection through installation. We handle the appliance details, payments and on-site coordination so you can focus on the build.</p>
         <ul class="builder-overview" aria-label="Builder services">
             <li>
               <img src="/images/builders/selection.jpg" alt="Advisor and clients reviewing kitchen plans in an appliance showroom" width="750" height="500" decoding="async">
