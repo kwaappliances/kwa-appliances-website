@@ -6,6 +6,24 @@
     <meta name="description" content="Ask KWA Appliances about builder programs and dedicated appliance coordination for your clients, from selection through installation.">
     <title>Builder Programs | KWA Appliances</title>
     <link rel="stylesheet" href="../styles.css">
+    <style>
+      .builder-steps li {
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 42%);
+        align-items: center;
+      }
+      .builder-steps h3 { color: #d9bb82; margin: 0 0 12px; }
+      .builder-steps img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+      .builder-steps + .hero-actions { margin-top: 28px; }
+      @media (max-width: 700px) {
+        .builder-steps li { grid-template-columns: 1fr; }
+      }
+    </style>
   </head>
   <body class="home-page">
     <header class="site-header luxury-nav">
@@ -38,26 +56,41 @@
         <div class="section-heading">
           <h2 id="builder-scope">What we handle on your project</h2>
         </div>
-        <ol class="timeline-list">
+        <ol class="timeline-list builder-steps">
           <li>
-            <span>Selection and payments</span>
-            <p>We advise your clients on appliance selections, handle payments directly with them, and share model specifications with your designer, millworker and trades.</p>
+            <div>
+              <h3>Selection and payments</h3>
+              <p>We advise your clients on appliance selections, handle payments directly with them, and share model specifications with your designer, millworker and trades.</p>
+            </div>
+            <img src="/images/builders/selection.jpg" alt="Appliance advisor reviewing kitchen plans with clients in a showroom" width="750" height="500" loading="lazy" decoding="async">
           </li>
           <li>
-            <span>Site visits</span>
-            <p>We visit at key construction milestones to check electrical connections, HVAC and ventilation, and plumbing against the appliance specifications while there is still time to make adjustments.</p>
+            <div>
+              <h3>Site visits</h3>
+              <p>We visit at key construction milestones to check electrical connections, HVAC and ventilation, and plumbing against the appliance specifications while there is still time to make adjustments.</p>
+            </div>
+            <img src="/images/builders/site-visit.jpg" alt="Advisor and builder checking utility locations during construction" width="750" height="500" loading="lazy" decoding="async">
           </li>
           <li>
-            <span>Pre-delivery inspections</span>
-            <p>Before delivery, we inspect the site to confirm cabinet openings, clearances, utility locations and the delivery route into the home.</p>
+            <div>
+              <h3>Pre-delivery inspections</h3>
+              <p>Before delivery, we inspect the site to confirm cabinet openings, clearances, utility locations and the delivery route into the home.</p>
+            </div>
+            <img src="/images/builders/pre-delivery.jpg" alt="Advisor measuring a refrigerator opening before delivery" width="750" height="500" loading="lazy" decoding="async">
           </li>
           <li>
-            <span>Delivery and sign-off</span>
-            <p>We coordinate delivery with your build schedule, receive the appliances at the job site, verify the models and their visible condition, and sign off on the delivery.</p>
+            <div>
+              <h3>Delivery and sign-off</h3>
+              <p>We coordinate delivery with your build schedule, receive the appliances at the job site, verify the models and their visible condition, and sign off on the delivery.</p>
+            </div>
+            <img src="/images/builders/delivery.jpg" alt="Delivery crew and advisor reviewing a delivery at the job site" width="750" height="500" loading="lazy" decoding="async">
           </li>
           <li>
-            <span>Installation supervision</span>
-            <p>We supervise third-party installers on site, coordinate with your team and address appliance-related questions as they come up.</p>
+            <div>
+              <h3>Installation supervision</h3>
+              <p>We supervise third-party installers on site, coordinate with your team and address appliance-related questions as they come up.</p>
+            </div>
+            <img src="/images/builders/installation.jpg" alt="Advisor overseeing installers as they position a built-in refrigerator" width="750" height="500" loading="lazy" decoding="async">
           </li>
         </ol>
         <div class="hero-actions">
