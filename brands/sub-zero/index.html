@@ -3,10 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Browse Sub-Zero products available through KWA Appliances.">
-<title>Sub-Zero | KWA Appliances</title>
+<meta name="description" content="Explore Sub-Zero refrigeration, Wolf cooking, and Cove dishwashers at K.W.A. Appliances.">
+<title>Sub-Zero, Wolf &amp; Cove | K.W.A. Appliances</title>
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../brand-profile.css">
+<style>
+  .family-intro { padding: clamp(44px, 8vw, 100px) 6vw; background: #171613; color: #fff; }
+  .family-intro a { color: #e5c895; }
+  .family-intro h1 { font-size: clamp(2.6rem, 7vw, 6rem); max-width: 100%; margin: 22px 0; }
+  .family-intro p { max-width: 58ch; }
+  .family-brands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; padding: 48px 6vw; }
+  .family-card { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; background: white; border: 1px solid #ddd4c8; }
+  .family-card h2 { font-size: 2rem; margin: 16px 0 0; }
+  .family-card p { flex: 1; }
+  .family-logo img { display: block; width: 160px; height: 74px; object-fit: contain; }
+  .family-help { padding: 0 6vw 56px; }
+</style>
 <script defer src="../../app.js"></script>
 </head>
 <body>
@@ -27,15 +39,33 @@
       </nav>
       <a class="nav-cta" href="../../contact">Book a Consultation</a>
     </header>
-<main class="brand-profile">
-<div class="brand-profile-inner">
-<a href="../">All brands</a>
-<h1>Sub-Zero</h1>
-<a class="brand-profile-logo" href="../../catalogue.html?brand=Sub-Zero" aria-label="Browse the Sub-Zero catalogue"><img src="https://content.tailbase.com/www/cies/1525.gif?format=jpg" alt="Sub-Zero logo"></a>
-<div class="hero-actions">
-<a class="button dark" href="../../catalogue.html?brand=Sub-Zero">Browse Sub-Zero products</a>
-</div>
-</div>
+<main>
+  <section class="family-intro" aria-labelledby="family-title">
+    <a href="/brands/">All brands</a>
+    <h1 id="family-title">Sub-Zero, Wolf &amp; Cove</h1>
+    <p>Explore refrigeration, cooking and dishwashing from one family of brands. K.W.A. Appliances can help you select models and plan how they fit your kitchen.</p>
+  </section>
+  <section class="family-brands" aria-label="Explore the three brands">
+    <article class="family-card">
+      <a class="family-logo" href="/catalogue.html?brand=Sub-Zero" aria-label="Browse Sub-Zero products"><img src="https://content.tailbase.com/www/cies/1525.gif?format=jpg" alt="Sub-Zero"></a>
+      <h2>Refrigeration</h2>
+      <p>Built-in refrigerators, freezers, and wine storage for kitchens planned around custom cabinetry.</p>
+      <a href="/catalogue.html?brand=Sub-Zero">Explore Sub-Zero</a>
+    </article>
+    <article class="family-card">
+      <a class="family-logo" href="/catalogue.html?brand=Wolf" aria-label="Browse Wolf products"><img src="https://content.tailbase.com/www/cies/1382.gif?format=jpg" alt="Wolf"></a>
+      <h2>Cooking</h2>
+      <p>Ranges, cooktops, rangetops, and wall ovens for the way you cook.</p>
+      <a href="/catalogue.html?brand=Wolf">Explore Wolf</a>
+    </article>
+    <article class="family-card">
+      <a class="family-logo" href="/catalogue.html?brand=Cove" aria-label="Browse Cove products"><img src="https://content.tailbase.com/www/cies/6297.gif?format=jpg" alt="Cove"></a>
+      <h2>Dishwashing</h2>
+      <p>Built-in dishwashers for a coordinated kitchen.</p>
+      <a href="/catalogue.html?brand=Cove">Explore Cove</a>
+    </article>
+  </section>
+  <div class="family-help"><a class="button dark" href="/contact/#inquiry-title">Book a Consultation</a></div>
 </main>
 </body>
 </html>
