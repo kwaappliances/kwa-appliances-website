@@ -12,29 +12,20 @@
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: clamp(12px, 2vw, 24px);
-        width: min(100%, 1080px);
+        width: min(100%, 1540px);
         list-style: none;
         padding: 0;
         margin: 14px 0 6px;
       }
-      .builder-overview a {
-        display: grid;
-        gap: 8px;
-        color: inherit;
-        font-size: .95rem;
-        font-weight: 700;
-      }
-      .builder-overview a:hover { text-decoration: underline; }
+      .builder-overview li { min-width: 0; text-align: left; }
       .builder-overview img {
         display: block;
         width: 100%;
-        aspect-ratio: 3 / 2;
-        object-fit: cover;
+        height: auto;
         border-radius: 4px;
       }
-      .builder-steps li { scroll-margin-top: 130px; }
-      .builder-steps h3 { color: #d9bb82; margin: 0; }
-      .builder-steps li > p { margin: 0; }
+      .builder-overview h3 { margin: 12px 0 6px; font-size: 1.06rem; }
+      .builder-overview li p { margin: 0; font-size: .94rem; line-height: 1.5; }
       .service-check { color: #7cda97; margin-right: .35em; }
       .builder-savings {
         margin-top: 36px;
@@ -45,9 +36,14 @@
       .builder-savings h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
       .builder-savings p { margin-bottom: 0; max-width: 72ch; }
       .builder-savings + .hero-actions { margin-top: 28px; }
+      @media (max-width: 1050px) {
+        .builder-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
       @media (max-width: 700px) {
         .builder-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .builder-steps li { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 420px) {
+        .builder-overview { grid-template-columns: 1fr; }
       }
     </style>
   </head>
@@ -75,42 +71,37 @@
         <h1 id="section-title">We take appliances off your plate.</h1>
         <p>Your clients work with one K.W.A. Appliances advisor from selection through installation. We handle the appliance details, payments and on-site coordination so you can focus on the build.</p>
         <ul class="builder-overview" aria-label="Builder services">
-            <li><a href="#builder-service-1"><img src="/images/builders/selection.jpg" alt="" width="750" height="500" decoding="async"><span><span class="service-check" aria-hidden="true">✓</span>Selection</span></a></li>
-            <li><a href="#builder-service-2"><img src="/images/builders/site-visit.jpg" alt="" width="750" height="500" decoding="async"><span><span class="service-check" aria-hidden="true">✓</span>Site Visits</span></a></li>
-            <li><a href="#builder-service-3"><img src="/images/builders/pre-delivery.jpg" alt="" width="750" height="500" decoding="async"><span><span class="service-check" aria-hidden="true">✓</span>Pre-Delivery</span></a></li>
-            <li><a href="#builder-service-4"><img src="/images/builders/delivery.jpg" alt="" width="750" height="500" decoding="async"><span><span class="service-check" aria-hidden="true">✓</span>Delivery &amp; Sign-Off</span></a></li>
-            <li><a href="#builder-service-5"><img src="/images/builders/installation.jpg" alt="" width="750" height="500" decoding="async"><span><span class="service-check" aria-hidden="true">✓</span>Installation</span></a></li>
+            <li>
+              <img src="/images/builders/selection.jpg" alt="Advisor and clients reviewing kitchen plans in an appliance showroom" width="750" height="500" decoding="async">
+              <h3><span class="service-check" aria-hidden="true">✓</span>Selection and payments</h3>
+              <p>We advise your clients on appliance selections, handle payments directly with them, and share model specifications with your designer, millworker and trades.</p>
+            </li>
+            <li>
+              <img src="/images/builders/site-visit.jpg" alt="Advisor and builder reviewing utility locations at a framed job site" width="750" height="500" decoding="async">
+              <h3><span class="service-check" aria-hidden="true">✓</span>Site visits</h3>
+              <p>We visit at key construction milestones to check electrical connections, HVAC and ventilation, and plumbing against the appliance specifications while there is still time to make adjustments.</p>
+            </li>
+            <li>
+              <img src="/images/builders/pre-delivery.jpg" alt="Advisor using a tape measure to check a refrigerator opening" width="750" height="500" decoding="async">
+              <h3><span class="service-check" aria-hidden="true">✓</span>Pre-delivery inspections</h3>
+              <p>Before delivery, we inspect the site to confirm cabinet openings, clearances, utility locations and the delivery route into the home.</p>
+            </li>
+            <li>
+              <img src="/images/builders/delivery.jpg" alt="Delivery crew checking paperwork beside a boxed appliance" width="750" height="500" decoding="async">
+              <h3><span class="service-check" aria-hidden="true">✓</span>Delivery and sign-off</h3>
+              <p>We coordinate delivery with your build schedule, receive the appliances at the job site, verify the models and their visible condition, and sign off on the delivery.</p>
+            </li>
+            <li>
+              <img src="/images/builders/installation.jpg" alt="Installer using a level to check a built-in refrigerator" width="750" height="500" decoding="async">
+              <h3><span class="service-check" aria-hidden="true">✓</span>Installation supervision</h3>
+              <p>We supervise third-party installers on site, coordinate with your team and address appliance-related questions as they come up.</p>
+            </li>
         </ul>
         <div class="hero-actions">
           <a class="button primary" href="/contact/#inquiry-title">Ask About Builder Programs</a>
         </div>
       </section>
-      <section class="process-luxury" aria-labelledby="builder-scope">
-        <div class="section-heading">
-          <h2 id="builder-scope">What we handle on your project</h2>
-        </div>
-        <ol class="timeline-list builder-steps">
-          <li id="builder-service-1">
-            <h3><span class="service-check" aria-hidden="true">✓</span>Selection and payments</h3>
-            <p>We advise your clients on appliance selections, handle payments directly with them, and share model specifications with your designer, millworker and trades.</p>
-          </li>
-          <li id="builder-service-2">
-            <h3><span class="service-check" aria-hidden="true">✓</span>Site visits</h3>
-            <p>We visit at key construction milestones to check electrical connections, HVAC and ventilation, and plumbing against the appliance specifications while there is still time to make adjustments.</p>
-          </li>
-          <li id="builder-service-3">
-            <h3><span class="service-check" aria-hidden="true">✓</span>Pre-delivery inspections</h3>
-            <p>Before delivery, we inspect the site to confirm cabinet openings, clearances, utility locations and the delivery route into the home.</p>
-          </li>
-          <li id="builder-service-4">
-            <h3><span class="service-check" aria-hidden="true">✓</span>Delivery and sign-off</h3>
-            <p>We coordinate delivery with your build schedule, receive the appliances at the job site, verify the models and their visible condition, and sign off on the delivery.</p>
-          </li>
-          <li id="builder-service-5">
-            <h3><span class="service-check" aria-hidden="true">✓</span>Installation supervision</h3>
-            <p>We supervise third-party installers on site, coordinate with your team and address appliance-related questions as they come up.</p>
-          </li>
-        </ol>
+      <section class="process-luxury" aria-labelledby="builder-savings-title">
         <aside class="builder-savings" aria-labelledby="builder-savings-title">
           <h2 id="builder-savings-title">An extra person on your team, without adding to your payroll.</h2>
           <p>Think of us as a reverse employee. We take appliance coordination off your team’s schedule without adding a salary to your payroll. By catching issues before cabinets are finished or appliances arrive, we help you avoid costly rework, extra site visits and delays.</p>
