@@ -12,6 +12,8 @@
   .family-intro a { color: #e5c895; }
   .family-intro h1 { font-size: clamp(2.6rem, 7vw, 6rem); max-width: 100%; margin: 22px 0; }
   .family-intro p { max-width: 58ch; }
+  .family-film { padding: 0 6vw; background: #171613; }
+  .family-film video { display: block; width: 100%; max-width: 1200px; aspect-ratio: 16 / 9; margin: 0 auto; background: #000; }
   .family-brands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; padding: 48px 6vw; }
   .family-card { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; background: white; border: 1px solid #ddd4c8; }
   .family-card h2 { font-size: 2rem; margin: 16px 0 0; }
@@ -45,6 +47,12 @@
     <h1 id="family-title">Sub-Zero, Wolf &amp; Cove</h1>
     <p>Explore refrigeration, cooking and dishwashing from one family of brands. K.W.A. Appliances can help you select models and plan how they fit your kitchen.</p>
   </section>
+  <div class="family-film">
+    <video controls playsinline preload="metadata" aria-label="Sub-Zero Elemental Essence brand film">
+      <source src="/SubZero_ElementalEssence-TB.mp4" type="video/mp4">
+      <a href="/SubZero_ElementalEssence-TB.mp4">Watch the Sub-Zero Elemental Essence video</a>
+    </video>
+  </div>
   <section class="family-brands" aria-label="Explore the three brands">
     <article class="family-card">
       <a class="family-logo" href="/catalogue.html?brand=Sub-Zero" aria-label="Browse Sub-Zero products"><img src="https://content.tailbase.com/www/cies/1525.gif?format=jpg" alt="Sub-Zero"></a>
